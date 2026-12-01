@@ -30,7 +30,7 @@
     "@fylgja/utilities": "^2.2.0",
     "@lucide/astro": "^1.70.0",
     "astro": "^7.4.7",
-    "marked": "^18.1.2",
+    "marked": "^18.3.0",
     "prettier": "^3.9.10"
   },
   "allowScripts": {
