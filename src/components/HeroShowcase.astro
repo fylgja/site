@@ -1,0 +1,213 @@
+---
+import { Check, Bell } from "@lucide/astro";
+---
+
+<div class="showcase" data-hero-showcase>
+	<div class="shape" aria-hidden="true"></div>
+
+	<form class="tile --controls flow" style="--flow: 0.75rem" aria-label="Theme this preview">
+		<p class="flex align gap-sm text-sm font-bold" style="--align: center start">
+			<span>Theme it live</span>
+			<span class="badge">Tokens</span>
+		</p>
+		<label class="flow" style="--flow: 0.25rem">
+			<span class="text-sm">Brand hue</span>
+			<input type="range" min="0" max="360" value="310" data-hero-control="hue" />
+		</label>
+		<label class="flow" style="--flow: 0.25rem">
+			<span class="text-sm">Roundness</span>
+			<input type="range" min="0" max="24" value="8" data-hero-control="radius" />
+		</label>
+	</form>
+
+	<div class="tile --profile flow" style="--flow: 0.75rem">
+		<div class="flex align gap-sm flow-none" style="--align: center start">
+			<img
+				class="round object-cover flex-none"
+				style="--size: 2.75rem"
+				src="/images/placeholders/fox.webp"
+				alt=""
+				width="96"
+				height="96"
+			/>
+			<p class="flow-none">
+				<strong class="block">Lorum Acme</strong>
+				<span class="text-sm text-muted">Frontend developer</span>
+			</p>
+		</div>
+		<div class="flex-wrap gap-sm">
+			<button type="button" class="btn --primary flex-auto">Follow</button>
+			<button type="button" class="flex-auto">Message</button>
+		</div>
+	</div>
+
+	<div class="tile --settings flow" style="--flow: 0.75rem">
+		<label class="flex align gap-sm text-sm" style="--align: center start">
+			<input type="checkbox" role="switch" checked />
+			<span>Email notifications</span>
+		</label>
+		<label class="flex align gap-sm text-sm" style="--align: center start">
+			<input type="checkbox" role="switch" />
+			<span>Weekly digest</span>
+		</label>
+		<label class="flow text-sm" style="--flow: 0.25rem">
+			<span>Storage</span>
+			<meter min="0" max="100" low="70" high="90" optimum="20" value="64">64%</meter>
+		</label>
+	</div>
+
+	<div class="toast --toast" role="presentation">
+		<Check width="20" height="20" aria-hidden="true" />
+		<span>Your changes have been saved.</span>
+	</div>
+
+	<div class="tile --notify flex align gap-sm text-sm" style="--align: center start">
+		<Bell width="20" height="20" aria-hidden="true" />
+		<span>3 new comments</span>
+		<span class="badge">New</span>
+	</div>
+</div>
+
+<script>
+	const showcase = document.querySelector<HTMLElement>("[data-hero-showcase]");
+	// The hue themes the whole page through the brand token, the roundness only this preview.
+	const targets: Record<string, [HTMLElement | null, string, string]> = {
+		hue: [document.documentElement, "--brand-hue", ""],
+		radius: [showcase, "--hero-radius", "px"],
+	};
+
+	showcase?.addEventListener("input", (event) => {
+		if (!(event.target instanceof HTMLInputElement)) return;
+		const target = targets[event.target.dataset.heroControl ?? ""];
+		if (!target) return;
+
+		const [element, name, unit] = target;
+		element?.style.setProperty(name, event.target.value + unit);
+	});
+</script>
+
+<style>
+	.showcase {
+		--hero-radius: 8px;
+		--btn-radius: var(--hero-radius);
+		--form-radius: var(--hero-radius);
+		--toast-radius: var(--hero-radius);
+		--toast-style: var(--brand);
+		--badge-radius: var(--hero-radius);
+
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-areas:
+			"controls controls"
+			"profile settings"
+			"notify notify"
+			"toast toast";
+		gap: var(--size-4);
+		align-items: start;
+		max-inline-size: 34rem;
+		margin-inline: auto;
+		text-align: start;
+		order: 9;
+
+		.badge {
+			--badge-bg: var(--brand);
+			--badge-color: var(--on-brand);
+		}
+	}
+
+	.shape {
+		position: absolute;
+		inset: 10%;
+		z-index: -1;
+		background-image: linear-gradient(45deg, var(--brand) 30%, var(--color-5));
+		filter: blur(120px) opacity(0.6);
+		border-radius: 50%;
+	}
+
+	.tile {
+		padding: var(--size-4);
+		border: 1px solid var(--border-color-fade);
+		border-radius: calc(var(--hero-radius) * 1.5);
+		background-color: color-mix(in oklab, var(--root-bg) 88%, transparent);
+		backdrop-filter: blur(12px);
+		box-shadow: var(--shadow-3);
+	}
+
+	@media (width <= 380px) {
+		.showcase {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas:
+				"controls"
+				"profile"
+				"settings"
+				"notify"
+				"toast";
+		}
+	}
+
+	.--controls {
+		grid-area: controls;
+	}
+
+	.--profile {
+		grid-area: profile;
+	}
+
+	.--settings {
+		grid-area: settings;
+	}
+
+	.--notify {
+		grid-area: notify;
+		justify-self: center;
+	}
+
+	.--toast {
+		grid-area: toast;
+		justify-self: center;
+	}
+
+	@media (width >= 768px) {
+		.showcase {
+			grid-template-areas:
+				"controls profile"
+				"controls settings"
+				"notify settings"
+				"toast toast";
+		}
+
+		.--controls {
+			rotate: -2deg;
+		}
+
+		.--profile {
+			rotate: 2deg;
+		}
+
+		.--settings {
+			rotate: 1deg;
+		}
+
+		.--notify {
+			rotate: -1.5deg;
+			justify-self: start;
+		}
+
+		.--toast {
+			rotate: -1deg;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.tile,
+		.--toast {
+			transition: rotate 0.3s var(--ease-out-3), translate 0.3s var(--ease-out-3);
+
+			&:hover {
+				rotate: 0deg;
+				translate: 0 -2px;
+			}
+		}
+	}
+</style>
