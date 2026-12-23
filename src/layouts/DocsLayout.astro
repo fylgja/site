@@ -6,7 +6,8 @@ import PageFooter from "@/components/PageFooter.astro";
 import MainNav from "@/components/MainNav.astro";
 import Menu from "@/components/Menu.astro";
 import SkipLink from "@fylgja/astro/components/SkipLink.astro";
-import Toc from "@/components/Toc";
+import Toc from "@fylgja/astro/components/Toc.astro";
+import { ChevronsUpDown, ChevronsDownUp } from "@lucide/astro";
 import CopyCode from "@/components/CopyCode.astro";
 import uiSocialImage from "@/assets/social/ui.png";
 import librarySocialImage from "@/assets/social/library.png";
@@ -62,7 +63,7 @@ const image = pageImage ?? socialImages[collectionName];
 			{
 				!!toc.length && (
 					<div class="sidebar-toc sticky inset-header scroll-y hidden xl:block">
-						<Toc toc={toc} label="On this Page" />
+						<Toc headings={toc} label="On this Page" maxDepth={6} />
 					</div>
 				)
 			}
@@ -73,7 +74,21 @@ const image = pageImage ?? socialImages[collectionName];
 		{
 			!!toc.length && (
 				<div class="appbar sticky xl:hidden">
-					<Toc isMobile toc={toc} label="On this Page" />
+					<Toc
+						headings={toc}
+						label="On this Page"
+						maxDepth={6}
+						collapsible
+						summaryClass="list-none btn w-full align"
+					>
+						<Fragment slot="label">
+							<span>On this Page</span>
+							<span class="stack" aria-hidden="true">
+								<ChevronsUpDown width="24" height="24" class="toggle-hide" />
+								<ChevronsDownUp width="24" height="24" class="toggle-show" />
+							</span>
+						</Fragment>
+					</Toc>
 				</div>
 			)
 		}
@@ -102,6 +117,28 @@ const image = pageImage ?? socialImages[collectionName];
 
 	.docs-content {
 		margin-bottom: 2rem;
+	}
+
+	:global(.toc) {
+		& a {
+			display: inline-block;
+			font-weight: inherit;
+			text-decoration: none;
+			color: var(--text-color-muted);
+
+			&:hover {
+				color: var(--link-color);
+				text-decoration: underline;
+			}
+		}
+
+		& li {
+			margin-block: 0.25rem;
+
+			& > ul {
+				font-size: 1rem;
+			}
+		}
 	}
 
 	.docs-menu > div,
