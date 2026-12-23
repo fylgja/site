@@ -1,5 +1,4 @@
 ---
-import Card from "@/components/Card.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
 import { Plus } from "@lucide/astro";
 import { cssSize } from "@/css-sizes";
@@ -24,9 +23,9 @@ const customizeCode = `button {
 }`;
 ---
 
-<div class="features grid-cols --bento-odd gap">
-	<Card>
-		<div class="grid-cols gap align" style="--md_grid-cols: 2; --align: center">
+<div class="features grid-cols --bento-odd gap" style="--gap: var(--size-10); --md_gap: var(--size-12)">
+	<article class="feature">
+		<div class="grid-cols gap" style="--md_grid-cols: 2">
 			<div class="flow" style="--flow: 0.5rem">
 				<h3>Modular Approach</h3>
 				<p>Pick only the parts you need, and see what you ship.</p>
@@ -46,17 +45,17 @@ const customizeCode = `button {
 				</p>
 			</form>
 		</div>
-	</Card>
+	</article>
 
-	<Card>
+	<article class="feature">
 		<div class="flow" style="--flow: 0.5rem">
 			<p class="stat"><span>{preflightSize}</span> kB</p>
 			<h3>Lightweight by Design</h3>
 			<p>The whole Base preflight, minified. No JavaScript, no dependencies.</p>
 		</div>
-	</Card>
+	</article>
 
-	<Card>
+	<article class="feature">
 		<div class="flow" style="--flow: 0.5rem">
 			<ul role="list" class="tools flex-wrap gap-sm">
 				<li class="badge --brand">Fylgja</li>
@@ -72,10 +71,10 @@ const customizeCode = `button {
 			<h3>Extendable</h3>
 			<p>Runs next to the tools you already use, without a fight.</p>
 		</div>
-	</Card>
+	</article>
 
-	<Card>
-		<div class="grid-cols gap align" style="--md_grid-cols: 2; --align: center">
+	<article class="feature">
+		<div class="grid-cols gap" style="--md_grid-cols: 2">
 			<div class="flow" style="--flow: 0.5rem">
 				<h3>Easy to Customize</h3>
 				<p>
@@ -91,7 +90,7 @@ const customizeCode = `button {
 				</p>
 			</div>
 		</div>
-	</Card>
+	</article>
 </div>
 
 <script>
@@ -107,6 +106,11 @@ const customizeCode = `button {
 </script>
 
 <style>
+	.feature {
+		padding-block-start: var(--size-6);
+		border-block-start: 1px solid var(--border-color-fade);
+	}
+
 	.features h3 {
 		--h3-size: 1.25rem;
 	}
