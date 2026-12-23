@@ -21,7 +21,7 @@ const socialImages: Record<string, ImageMetadata> = {
 interface Props {
 	title: string;
 	description?: string;
-	image?: string;
+	image?: string | ImageMetadata;
 	collectionName: string;
 	collection: any[];
 	toc?: {
@@ -42,7 +42,7 @@ const {
 	fullWidth,
 } = Astro.props;
 const urlPrefix = "/" + collectionName.toLowerCase();
-const image = pageImage ?? socialImages[collectionName]?.src;
+const image = pageImage ?? socialImages[collectionName];
 ---
 
 <Layout title={title} description={description} image={image}>

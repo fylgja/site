@@ -3,7 +3,8 @@ import "@/assets/main.css";
 import siteConfig from "@/site.config";
 import defaultSocialImage from "@/assets/social/default.png";
 import siteLogo from "@/assets/logo.svg";
-import Head from "@/components/Head.astro";
+import Head from "@fylgja/astro/components/Head.astro";
+import webmanifest, { contentHash } from "@/webmanifest";
 import Schema from "@fylgja/astro/components/Schema.astro";
 import SchemaCrumbs from "@/components/SchemaCrumbs.astro";
 import Speculation from "@fylgja/astro/components/Speculation.astro";
@@ -13,7 +14,8 @@ import ServiceWorker from "@/components/ServiceWorker.astro";
 interface Props {
 	title: string;
 	description?: string;
-	image?: string;
+	image?: string | ImageMetadata;
+	canonical?: URL | string | false;
 	pageType?: "website" | "article";
 	author?: string;
 	lang?: string;
@@ -30,7 +32,8 @@ const isProd = import.meta.env.PROD;
 const {
 	title,
 	description = siteDescription,
-	image = defaultSocialImage.src,
+	image = defaultSocialImage,
+	canonical,
 	pageType = "website",
 	author: authorName,
 	lang = "en",
@@ -45,22 +48,21 @@ const {
 		title={title}
 		description={description}
 		image={image}
+		canonical={canonical}
+		author={authorName}
+		pageType={pageType}
+		lang={lang}
 		themeColor={themeColor}
 		themeColorDark={themeColorDark}
-		ogType={pageType}
-		twitterUser={twitterUser}
-		author={authorName}
+		twitterSite={twitterUser}
+		fediverse="@fylgja@fosstodon.org"
+		manifest={isProd ? `/manifest.webmanifest?v=${contentHash(JSON.stringify(webmanifest))}` : undefined}
+		sitemap="/sitemap-index.xml"
+		rss={new URL("rss.xml", Astro.site)}
+		colorScheme="light"
+		themeStorageKey={false}
 	>
-		<meta name="generator" content="Fylgja CSS" />
-		<meta name="fediverse:creator" content="@fylgja@fosstodon.org" />
 		{Object.values(socials).map((item) => <link href={item} rel="me" />)}
-		<link
-			rel="alternate"
-			type="application/rss+xml"
-			title=""
-			href={new URL("rss.xml", Astro.site)}
-		/>
-		<link rel="sitemap" href="/sitemap-index.xml" />
 		<Schema
 			data={{
 				"@context": "https://schema.org",

@@ -50,7 +50,7 @@ const shareLinks = [
 <Layout
 	title={title}
 	description={description}
-	image={coverImage?.src ?? blogSocialImage.src}
+	image={coverImage ?? blogSocialImage}
 	pageType="article"
 	author={(author ?? siteConfig.author).name}
 	class=""

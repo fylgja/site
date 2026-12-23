@@ -7,7 +7,7 @@ import SkipLink from "@fylgja/astro/components/SkipLink.astro";
 interface Props {
 	title: string;
 	description?: string;
-	image?: string;
+	image?: string | ImageMetadata;
 	pageType?: "website" | "article";
 	author?: string;
 	class?: string;
@@ -26,13 +26,19 @@ const {
 } = Astro.props;
 ---
 
-<Layout title={title} description={description} image={image} pageType={pageType} author={author}>
+<Layout
+	title={title}
+	description={description}
+	image={image}
+	pageType={pageType}
+	author={author}
+	canonical={redirect}
+>
 	{
 		redirect ? (
 			<Fragment slot="head">
 				<meta http-equiv="refresh" content={`0;url=${redirect}`} />
 				<meta name="robots" content="noindex" />
-				<link rel="canonical" href={redirect} />
 				<slot name="head" />
 			</Fragment>
 		) : (
