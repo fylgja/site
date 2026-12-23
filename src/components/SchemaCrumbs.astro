@@ -10,7 +10,7 @@ const itemListElement: {}[] = [];
 if (paths.length) {
 	itemListElement.push({
 		"@type": "ListItem",
-		position: 0,
+		position: 1,
 		item: {
 			"@id": parseUrl(Astro.url.origin, trailingSlash),
 			name: "Home",
@@ -21,7 +21,7 @@ if (paths.length) {
 		const url = `${new URL(paths.slice(0, index + 1).join("/"), Astro.url.origin)}`;
 		itemListElement.push({
 			"@type": "ListItem",
-			position: index + 1,
+			position: index + 2,
 			item: {
 				"@id": parseUrl(url, trailingSlash),
 				name: capitalized(path.replace(/-/g, " ")),
