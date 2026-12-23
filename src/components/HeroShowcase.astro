@@ -36,19 +36,19 @@ import { Check, Bell } from "@lucide/astro";
 			</p>
 		</div>
 		<div class="flex-wrap gap-sm">
-			<button type="button" class="btn --primary flex-auto">Follow</button>
+			<button type="button" class="btn --primary flex-auto" aria-pressed="false" data-hero-follow>Follow</button>
 			<button type="button" class="flex-auto">Message</button>
 		</div>
 	</div>
 
 	<div class="tile --settings flow" style="--flow: 0.75rem">
-		<label class="flex align gap-sm text-sm" style="--align: center start">
-			<input type="checkbox" role="switch" checked />
-			<span>Email notifications</span>
+		<label class="--scoop flex align gap-sm text-sm" style="--align: center start">
+			<input type="checkbox" role="switch" data-hero-toggle="scoop" />
+			<span>Scoop corners</span>
 		</label>
-		<label class="flex align gap-sm text-sm" style="--align: center start">
-			<input type="checkbox" role="switch" />
-			<span>Weekly digest</span>
+		<label class="--party flex align gap-sm text-sm" style="--align: center start">
+			<input type="checkbox" role="switch" data-hero-toggle="party" />
+			<span>Hue party</span>
 		</label>
 		<label class="flow text-sm" style="--flow: 0.25rem">
 			<span>Storage</span>
@@ -61,11 +61,11 @@ import { Check, Bell } from "@lucide/astro";
 		<span>Your changes have been saved.</span>
 	</div>
 
-	<div class="tile --notify flex align gap-sm text-sm" style="--align: center start">
+	<button type="button" class="tile --notify flex align gap-sm text-sm" style="--align: center start" data-hero-notify>
 		<Bell width="20" height="20" aria-hidden="true" />
-		<span>3 new comments</span>
-		<span class="badge">New</span>
-	</div>
+		<span data-hero-notify-label>3 new comments</span>
+		<span class="badge" data-hero-notify-badge>New</span>
+	</button>
 </div>
 
 <script>
@@ -83,6 +83,48 @@ import { Check, Bell } from "@lucide/astro";
 
 		const [element, name, unit] = target;
 		element?.style.setProperty(name, event.target.value + unit);
+	});
+
+	const hue = showcase?.querySelector<HTMLInputElement>('[data-hero-control="hue"]');
+	let party = 0;
+
+	/**
+	 * Spins the brand hue a full turn every six seconds and moves the hue slider along with it.
+	 * @param current Hue to continue from
+	 * @param last Timestamp of the previous frame
+	 */
+	const spinHue = (current: number, last: number) => {
+		party = requestAnimationFrame((now) => {
+			const next = (current + (now - last) * 0.06) % 360;
+			document.documentElement.style.setProperty("--brand-hue", String(next));
+			if (hue) hue.value = String(next);
+			spinHue(next, now);
+		});
+	};
+
+	showcase?.addEventListener("change", (event) => {
+		if (!(event.target instanceof HTMLInputElement)) return;
+		const { checked, dataset } = event.target;
+
+		if (dataset.heroToggle === "scoop") showcase.toggleAttribute("data-hero-scoop", checked);
+		if (dataset.heroToggle === "party") {
+			cancelAnimationFrame(party);
+			if (checked) spinHue(Number(hue?.value ?? 310), performance.now());
+		}
+	});
+
+	const follow = showcase?.querySelector<HTMLButtonElement>("[data-hero-follow]");
+	follow?.addEventListener("click", () => {
+		const pressed = follow.getAttribute("aria-pressed") !== "true";
+		follow.setAttribute("aria-pressed", String(pressed));
+		follow.textContent = pressed ? "Following" : "Follow";
+	});
+
+	const notify = showcase?.querySelector<HTMLButtonElement>("[data-hero-notify]");
+	notify?.addEventListener("click", () => {
+		notify.querySelector("[data-hero-notify-badge]")?.remove();
+		const label = notify.querySelector("[data-hero-notify-label]");
+		if (label) label.textContent = "All caught up";
 	});
 </script>
 
@@ -134,6 +176,22 @@ import { Check, Bell } from "@lucide/astro";
 		box-shadow: var(--shadow-3);
 	}
 
+	[data-hero-scoop] :is(.tile, .toast, button) {
+		corner-shape: scoop;
+	}
+
+	@supports not (corner-shape: scoop) {
+		.--scoop {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.--party {
+			display: none;
+		}
+	}
+
 	@media (width <= 380px) {
 		.showcase {
 			grid-template-columns: minmax(0, 1fr);
@@ -159,6 +217,13 @@ import { Check, Bell } from "@lucide/astro";
 	}
 
 	.--notify {
+		--btn-bg: color-mix(in oklab, var(--root-bg) 88%, transparent);
+		--btn-color: var(--root-fg);
+		--btn-stroke: var(--border-color-fade);
+		--btn-px: var(--size-4);
+		--btn-py: var(--size-4);
+		--btn-font-weight: normal;
+		--btn-radius: calc(var(--hero-radius) * 1.5);
 		grid-area: notify;
 		justify-self: center;
 	}
