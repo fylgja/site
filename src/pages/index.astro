@@ -45,6 +45,11 @@ const stack = [
 		link: "View the integration",
 	},
 	{
+		title: "Magento / Hyvä",
+		body: "A Hyvä theme built on Fylgja CSS, without the need for Tailwind CSS.",
+		status: "In progress",
+	},
+	{
 		title: "UnoCSS",
 		body: "A preset for UnoCSS, following the same setup as the Tailwind CSS one.",
 		status: "In progress",
@@ -132,7 +137,7 @@ const stack = [
 			aria-label="Plug into your stack"
 		>
 			<Heading title="Plug into your stack" tagline="Integrations" />
-			<ul role="list" class="grid-cols gap" style="--md_grid-cols: 3; --gap: var(--size-10); --md_gap: var(--size-12)">
+			<ul role="list" class="grid-cols gap" style="--md_grid-cols: 2; --lg_grid-cols: 4; --gap: var(--size-10); --md_gap: var(--size-12)">
 				{
 					stack.map(({ title: name, body, href, link, status }) => (
 						<li class="stack-item flow" style="--flow: 0.5rem">
