@@ -1,0 +1,165 @@
+---
+import Card from "@/components/Card.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import { Plus } from "@lucide/astro";
+import { cssSize } from "@/css-sizes";
+
+const parts = [
+	{ label: "Preflight", file: "preflight.css", checked: true },
+	{ label: "Buttons", file: "btn.css", checked: true },
+	{ label: "Forms", file: "form.css", checked: false },
+	{ label: "Dialog", file: "dialog.css", checked: false },
+].map((part) => ({ ...part, size: cssSize(`@fylgja/base/${part.file}`) }));
+
+const initialTotal = parts
+	.filter((part) => part.checked)
+	.reduce((total, part) => total + part.size, 0);
+const preflightSize = parts[0].size;
+
+const tools = ["Tailwind CSS", "UnoCSS", "Astro", "Your own CSS"];
+
+const customizeCode = `button {
+  --btn-bg: tomato;
+  --btn-radius: 2rem;
+}`;
+---
+
+<div class="features grid-cols --bento-odd gap">
+	<Card>
+		<div class="grid-cols gap align" style="--md_grid-cols: 2; --align: center">
+			<div class="flow" style="--flow: 0.5rem">
+				<h3>Modular Approach</h3>
+				<p>Pick only the parts you need, and see what you ship.</p>
+			</div>
+			<form class="modular flow" style="--flow: 0.75rem" data-css-picker aria-label="Pick Fylgja Base parts">
+				{
+					parts.map((part) => (
+						<label class="flex align gap-sm" style="--align: center start">
+							<input type="checkbox" role="switch" class="flex-none" checked={part.checked} data-size={part.size} />
+							<code>@fylgja/base/{part.file}</code>
+						</label>
+					))
+				}
+				<p class="total flex align gap-sm" style="--align: baseline start">
+					<output data-css-total>{initialTotal.toFixed(1)}</output>
+					<span class="text-muted">kB minified</span>
+				</p>
+			</form>
+		</div>
+	</Card>
+
+	<Card>
+		<div class="flow" style="--flow: 0.5rem">
+			<p class="stat"><span>{preflightSize}</span> kB</p>
+			<h3>Lightweight by Design</h3>
+			<p>The whole Base preflight, minified. No JavaScript, no dependencies.</p>
+		</div>
+	</Card>
+
+	<Card>
+		<div class="flow" style="--flow: 0.5rem">
+			<ul role="list" class="tools flex-wrap gap-sm">
+				<li class="badge --brand">Fylgja</li>
+				{
+					tools.map((tool) => (
+						<li class="flex align gap-sm" style="--align: center start">
+							<Plus width="14" height="14" aria-hidden="true" />
+							<span class="badge">{tool}</span>
+						</li>
+					))
+				}
+			</ul>
+			<h3>Extendable</h3>
+			<p>Runs next to the tools you already use, without a fight.</p>
+		</div>
+	</Card>
+
+	<Card>
+		<div class="grid-cols gap align" style="--md_grid-cols: 2; --align: center">
+			<div class="flow" style="--flow: 0.5rem">
+				<h3>Easy to Customize</h3>
+				<p>
+					Base styles sit at zero specificity with <code>:where()</code>, so one custom property is
+					all an override takes.
+				</p>
+			</div>
+			<div class="customize flow" style="--flow: 0.75rem">
+				<CodeBlock lang="css" code={customizeCode} />
+				<p class="flex align gap" style="--align: center start">
+					<button type="button">Default</button>
+					<button type="button" class="custom">Customized</button>
+				</p>
+			</div>
+		</div>
+	</Card>
+</div>
+
+<script>
+	const picker = document.querySelector<HTMLFormElement>("[data-css-picker]");
+	const total = picker?.querySelector<HTMLOutputElement>("[data-css-total]");
+
+	picker?.addEventListener("change", () => {
+		const sizes = [...picker.querySelectorAll<HTMLInputElement>("input:checked")].map((input) =>
+			Number(input.dataset.size),
+		);
+		if (total) total.value = sizes.reduce((sum, size) => sum + size, 0).toFixed(1);
+	});
+</script>
+
+<style>
+	.features h3 {
+		--h3-size: 1.25rem;
+	}
+
+	.features p:not(.stat, .total) {
+		color: var(--text-color-muted);
+	}
+
+	.modular code {
+		font-size: 0.8125rem;
+		overflow-wrap: anywhere;
+	}
+
+	.total output {
+		font-size: 2rem;
+		font-weight: 700;
+		line-height: 1;
+		color: var(--link-color);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stat {
+		font-size: 3rem;
+		font-weight: 700;
+		line-height: 1;
+		color: var(--link-color);
+
+		span {
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	.tools {
+		--badge-bg: color-mix(in oklab, currentColor 10%, transparent);
+		--badge-color: var(--root-fg);
+		margin-block-end: var(--size-4);
+
+		.--brand {
+			--badge-bg: var(--brand);
+			--badge-color: var(--on-brand);
+		}
+	}
+
+	.customize {
+		:global(pre) {
+			margin: 0;
+		}
+
+		.custom {
+			--btn-bg: tomato;
+			--btn-color: #000;
+			--btn-stroke: tomato;
+			--btn-radius: 2rem;
+		}
+	}
+</style>

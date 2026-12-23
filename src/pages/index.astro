@@ -6,6 +6,7 @@ import Hero from "@/components/Hero.astro";
 import HeroReadmore from "@/components/HeroReadmore.astro";
 import Heading from "@/components/Heading.astro";
 import Card from "@/components/Card.astro";
+import HomeFeatures from "@/components/HomeFeatures.astro";
 import { entries as uiEntries } from "@/pages/ui/_collection.ts";
 import avatarExample from "@/content/ui/data-display/avatar/example-group.html?raw";
 import buttonGroupExample from "@/content/ui/actions/button-group/example.html?raw";
@@ -52,24 +53,7 @@ const featured = [
 				title="Simplifying your CSS Experience"
 				body="Fylgja CSS makes CSS development Modular, Lightweight and Easy to Customize"
 			/>
-			<div class="grid-cols --bento-odd gap">
-				<Card
-					title="Modular Approach"
-					body="While Fylgja CSS may sound like a framework, it is highly modular. This allows you to include only the parts you need for a specific project. For instance, with Fylgja Base, you can opt to include just the form styles without pulling in everything else. This modularity extends to all parts of the Fylgja CSS library, ensuring that your project stays lean and efficient."
-				/>
-				<Card
-					title="Lightweight by Design"
-					body="Fylgja CSS is designed to be compact. You only load what you need, so the overall size of your CSS is determined by your selections. For example, the minified Fylgja Base Preflight is just 6kb, smaller than many other classless CSS libraries and frameworks with similar features."
-				/>
-				<Card
-					title="Extendable"
-					body="Fylgja CSS's modular nature is built for interoperability. It's designed to work harmoniously alongside your existing or preferred CSS frameworks, allowing you to leverage the strengths of both without conflict."
-				/>
-				<Card
-					title="Easy to Customize"
-					body="Fylgja CSS is built with low CSS specificity, allowing you to override styles easily, and with Fylgja Base, specificity is kept at zero using the  :where selector, meaning your custom styles won’t be disrupted. In addition, Fylgja CSS includes CSS variables where appropriate, making customization quick and straightforward with just a few lines of code."
-				/>
-			</div>
+			<HomeFeatures />
 		</section>
 
 		<section
