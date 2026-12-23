@@ -1,0 +1,184 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+const swatches = Array.from({ length: 12 }, (_, i) => i + 1);
+const sizes = [1, 2, 4, 6, 8, 12];
+
+const layouts = [
+	{ value: "flex", classes: "flex gap-sm" },
+	{ value: "grid", classes: "grid-cols gap-sm" },
+	{ value: "stack", classes: "stack" },
+];
+---
+
+<ul role="list" class="packages grid-cols gap" style="--md_grid-cols: 3; --gap: 3rem">
+	<li class="flow" style="--flow: 0.75rem">
+		<div class="demo grid-cols gap align" style="--grid-cols: 2; --align: center">
+			<pre><code>&lt;button&gt;
+  Save
+&lt;/button&gt;
+&lt;progress
+  value="60"
+  max="100"&gt;</code></pre>
+			<div class="flow" inert>
+				<button type="button">Save</button>
+				<progress value="60" max="100"></progress>
+			</div>
+		</div>
+		<h3>Base</h3>
+		<p>Plain HTML in, styled out. No classes needed to get a solid starting point.</p>
+		<a href="/library/base/" class="inline-flex align gap-sm" style="--align: center start">Explore Base <ArrowRight width="16" height="16" aria-hidden="true" /></a>
+	</li>
+
+	<li class="flow" style="--flow: 0.75rem">
+		<div class="demo tokens flow" style="--flow: 1rem">
+			<div class="swatches" aria-hidden="true">
+				{swatches.map((n) => <span style={`background: var(--color-${n})`} />)}
+			</div>
+			<div class="sizes flex align" style="--align: end start" aria-hidden="true">
+				{sizes.map((n) => <span style={`--size: var(--size-${n})`} />)}
+			</div>
+			<p class="text-sm"><code>--color-1</code> to <code>--color-12</code>, one hue</p>
+		</div>
+		<h3>Tokens</h3>
+		<p>One design language for colors, sizes, shadows and more, shared by every project.</p>
+		<a href="/library/tokens/" class="inline-flex align gap-sm" style="--align: center start">Explore Tokens <ArrowRight width="16" height="16" aria-hidden="true" /></a>
+	</li>
+
+	<li class="flow" style="--flow: 0.75rem">
+		<div class="demo flow" style="--flow: 1rem" data-layout-demo>
+			<fieldset class="flex gap-sm">
+				<legend class="sr-only">Layout utility</legend>
+				{
+					layouts.map(({ value, classes }, i) => (
+						<label class="btn">
+							<input
+								type="radio"
+								name="layout-demo"
+								class="sr-only"
+								value={classes}
+								checked={i === 0}
+							/>
+							<span>{value}</span>
+						</label>
+					))
+				}
+			</fieldset>
+			<div class="boxes flex gap-sm" data-layout-target aria-hidden="true">
+				<span>1</span>
+				<span>2</span>
+				<span>3</span>
+			</div>
+			<p class="text-sm">
+				<code>class="<output data-layout-code>{layouts[0].classes}</output>"</code>
+			</p>
+		</div>
+		<h3>Utilities</h3>
+		<p>Production ready classes that work without a build step.</p>
+		<a href="/library/utilities/" class="inline-flex align gap-sm" style="--align: center start">Explore Utilities <ArrowRight width="16" height="16" aria-hidden="true" /></a>
+	</li>
+</ul>
+
+<script>
+	const demo = document.querySelector<HTMLElement>("[data-layout-demo]");
+	const target = demo?.querySelector<HTMLElement>("[data-layout-target]");
+	const code = demo?.querySelector<HTMLOutputElement>("[data-layout-code]");
+
+	demo?.addEventListener("change", (event) => {
+		const input = event.target as HTMLInputElement;
+		if (target) target.className = `boxes ${input.value}`;
+		if (code) code.value = input.value;
+	});
+</script>
+
+<style>
+	.packages {
+		h3 {
+			--h3-size: 1.25rem;
+		}
+
+		li > p {
+			color: var(--text-color-muted);
+		}
+	}
+
+	.demo {
+		min-block-size: 11rem;
+		padding: var(--size-6);
+		border: 1px solid var(--border-color-fade);
+		border-radius: var(--radius-4);
+		background-color: var(--card-bg);
+
+		pre {
+			margin: 0;
+			font-size: 0.75rem;
+		}
+
+		p {
+			color: var(--text-color-muted);
+		}
+	}
+
+	.swatches {
+		--hue: var(--brand-hue, 310);
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		block-size: 2.5rem;
+		border-radius: var(--radius-2);
+		overflow: clip;
+	}
+
+	.sizes {
+		gap: var(--size-2);
+
+		span {
+			display: block;
+			background: var(--link-color);
+			border-radius: var(--radius-1);
+		}
+	}
+
+	.boxes span {
+		display: grid;
+		place-items: center;
+		min-inline-size: 2.5rem;
+		block-size: 2.5rem;
+		border-radius: var(--radius-2);
+		background: var(--link-color);
+		color: var(--root-bg);
+		font-weight: 700;
+	}
+
+	.boxes:global(.grid-cols) {
+		--grid-cols: 3;
+	}
+
+	.boxes {
+		min-block-size: 3.5rem;
+	}
+
+	.boxes:global(.stack) span {
+		place-self: start;
+
+		&:nth-child(2) {
+			translate: 2rem 0.5rem;
+			opacity: 0.8;
+		}
+
+		&:nth-child(3) {
+			translate: 4rem 1rem;
+			opacity: 0.6;
+		}
+	}
+
+	label:has(:focus-visible) {
+		outline: 2px solid var(--link-color);
+		outline-offset: 2px;
+	}
+
+	fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+</style>

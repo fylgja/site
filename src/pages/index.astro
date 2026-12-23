@@ -7,17 +7,12 @@ import HeroReadmore from "@/components/HeroReadmore.astro";
 import Heading from "@/components/Heading.astro";
 import Card from "@/components/Card.astro";
 import HomeFeatures from "@/components/HomeFeatures.astro";
+import HomePackages from "@/components/HomePackages.astro";
 import { entries as uiEntries } from "@/pages/ui/_collection.ts";
 import avatarExample from "@/content/ui/data-display/avatar/example-group.html?raw";
 import buttonGroupExample from "@/content/ui/actions/button-group/example.html?raw";
 import reviewStarsExample from "@/content/ui/forms/review-stars/example.html?raw";
-import {
-	PanelsTopLeft,
-	Paintbrush,
-	PocketKnife,
-	SquareCheckBig as SquareCheck,
-	ArrowRight,
-} from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 import PageFooter from "@/components/PageFooter.astro";
 
 const title = "Your CSS companion";
@@ -36,6 +31,26 @@ const featured = [
 		return entry ? { href: `/ui/${id}/`, example, ...entry.data } : null;
 	})
 	.filter(Boolean);
+
+const stack = [
+	{
+		title: "Tailwind CSS",
+		body: "A preset that brings Fylgja tokens, base styles and utilities into Tailwind CSS.",
+		href: "/library/extensions/preset-tailwind/",
+		link: "View the preset",
+	},
+	{
+		title: "Astro",
+		body: "One integration for Fylgja styles, SEO head tags, theme toggle and more.",
+		href: "https://github.com/fylgja/astro",
+		link: "View on GitHub",
+	},
+	{
+		title: "UnoCSS",
+		body: "A preset for UnoCSS, following the same setup as the Tailwind CSS one.",
+		status: "In progress",
+	},
+];
 ---
 
 <Layout title={title}>
@@ -66,57 +81,7 @@ const featured = [
 				tagline="What is Fylgja CSS?"
 				style="--h-weight: normal"
 			/>
-			<ul
-				role="list"
-				class="grid-cols gap"
-				style="--md_grid-cols: 3; --gap: 3rem; --md_gap: 6rem"
-			>
-				<li>
-					<PanelsTopLeft
-						width="64"
-						height="64"
-						stroke-width="1.5"
-						style="--my: 0 2rem; color: var(--color-5); --hue: var(--hue-cyan);"
-						aria-hidden="true"
-					/>
-					<h3 style="--h3-size: 1.125rem">Base</h3>
-					<p>
-						Base provides a streamlined starting point for any web project. It’s a
-						collection of class-less solutions, allowing you to focus on building your
-						site using plain HTML.
-					</p>
-				</li>
-				<li>
-					<Paintbrush
-						width="64"
-						height="64"
-						stroke-width="1.5"
-						style="--my: 0 2rem; color: var(--color-5); --hue: var(--hue-orange);"
-						aria-hidden="true"
-					/>
-					<h3 style="--h3-size: 1.125rem">Tokens</h3>
-					<p>
-						Establish a consistent design language across your projects with Design
-						Tokens. Tokens eliminant redundant variations in design elements, ensuring a
-						unified structure throughout your codebase.
-					</p>
-				</li>
-				<li>
-					<PocketKnife
-						width="64"
-						height="64"
-						stroke-width="1.5"
-						style="--my: 0 2rem; color: var(--color-5); --hue: var(--hue-lime);"
-						aria-hidden="true"
-					/>
-					<h3 style="--h3-size: 1.125rem">Utilities</h3>
-					<p>
-						Utilities a focused collection of production-ready CSS utilities, designed
-						for direct use without a build step, each utility is carefully selected for
-						practical application.
-					</p>
-				</li>
-			</ul>
+			<HomePackages />
 			<div
 				class="shape absolute"
 				style="--main-color: var(--color-9); --inset-y: -25rem auto; --inset-x: -5rem auto"
@@ -165,36 +130,30 @@ const featured = [
 		<section
 			class="container flow"
 			style="--flow: 2rem; --my: var(--size-12); --md_my: var(--size-24)"
-			aria-label="Whats Next"
+			aria-label="Plug into your stack"
 		>
-			<Heading
-				title="Whats Next"
-				body="We are continuously developing Fylgja CSS, so expect regular updates."
-			/>
-			<div class="grid-cols --bento gap">
-				<Card
-					title="Framework Presets"
-					body="Seamlessly integrate with other CSS frameworks, including Tailwind CSS and UnoCSS, to add missing features or extend functionality."
-				/>
-				<Card
-					title="Starter kit for Astro JS"
-					body="Simplify your Astro and Fylgja development with our opinionated template and ready-to-use UI blocks."
-				/>
-				<Card>
-					<h3 class="flex align gap-sm">
-						<span>Fylgja UI Library</span>
-						<SquareCheck aria-hidden={true}/>
-					</h3>
-					<p>Build your user interfaces quickly with our fully-featured library of UI components.</p>
-				</Card>
-				<Card>
-					<h3 class="flex align gap-sm">
-						<span>More CSS Components</span>
-						<SquareCheck aria-hidden={true}/>
-					</h3>
-					<p>Explore all available options and components in our <a href="/library/components/">component library</a>.</p>
-				</Card>
-			</div>
+			<Heading title="Plug into your stack" tagline="Integrations" />
+			<ul role="list" class="grid-cols gap" style="--md_grid-cols: 3">
+				{
+					stack.map(({ title: name, body, href, link, status }) => (
+						<li>
+							<Card style="block-size: 100%">
+								<h3 class="flex align gap-sm" style="--h3-size: 1.25rem">
+									<span>{name}</span>
+									{status && <span class="badge">{status}</span>}
+								</h3>
+								<p>{body}</p>
+								{href && (
+									<a href={href} class="inline-flex align gap-sm" style="--align: center start">
+										<span>{link}</span>
+										<ArrowRight width="16" height="16" aria-hidden="true" />
+									</a>
+								)}
+							</Card>
+						</li>
+					))
+				}
+			</ul>
 		</section>
 
 		<HeroReadmore />
@@ -216,10 +175,6 @@ const featured = [
 	.usp-list {
 		--main-color: var(--brand);
 		position: relative;
-
-		li p {
-			color: var(--text-color-muted);
-		}
 
 		.shape {
 			z-index: -1;
@@ -261,16 +216,8 @@ const featured = [
 	}
 
 	@media (width >= 768px) {
-		.grid-cols:is(.--bento, .--bento-odd) {
+		.grid-cols.--bento-odd {
 			--grid-cols: 3;
-		}
-
-		.grid-cols.--bento > :nth-child(2) {
-			--col: span 2;
-		}
-
-		.grid-cols.--bento > :nth-child(1) {
-			--row: span 2;
 		}
 
 		.grid-cols.--bento-odd > :nth-child(3n + 1) {
