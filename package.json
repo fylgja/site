@@ -18,7 +18,7 @@
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fylgja/astro": "^0.2.0",
+    "@fylgja/astro": "^0.3.0",
     "@fylgja/badge": "^2.1.0",
     "@fylgja/base": "^2.3.0",
     "@fylgja/breadcrumbs": "^2.1.0",
