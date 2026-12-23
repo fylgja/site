@@ -1,8 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
-import { satteri } from "@astrojs/markdown-satteri";
-import { wrapTables, callouts, externalLinks } from "./markdown-plugins";
+import fylgja from "@fylgja/astro";
 import { animationTimelineFix } from "./lightningcss-fixes";
 import { uiCategories } from "./src/ui-categories";
 
@@ -14,20 +13,7 @@ const uiCategoryRedirects = Object.fromEntries(
 
 export default defineConfig({
 	site: "https://fylgja.dev",
-	integrations: [sitemap(), mdx()],
-	markdown: {
-		processor: satteri({
-			mdastPlugins: [callouts(), wrapTables],
-			hastPlugins: [externalLinks],
-		}),
-		shikiConfig: {
-			defaultColor: false,
-			themes: {
-				light: "github-light-default",
-				dark: "github-dark-default",
-			},
-		},
-	},
+	integrations: [sitemap(), mdx(), fylgja({ autoInclude: false })],
 	vite: {
 		css: {
 			postcss: { plugins: [animationTimelineFix] },
