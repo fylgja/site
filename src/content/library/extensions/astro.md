@@ -93,6 +93,9 @@ The Markdown plugins can each be turned off or configured under `markdown`:
 | `externalLinks`   | Adds `target` and `rel` to links that leave the site       |
 | `imageAttributes` | Adds `{ #id .class }` support after an image               |
 
+The callouts use the markup of [`@fylgja/callout`](/library/components/callout/), add it to `autoInclude` to style them.
+Each plugin is a plain Sätteri plugin, also available on its own from `@fylgja/astro/markdown`.
+
 ```js
 fylgja({
 	markdown: {

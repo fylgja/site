@@ -38,6 +38,7 @@ option) and propagate whichever side is actually correct to the other side.
 | `src/content/library/extensions/alpinejs-dialog.md` | `~/Developer/fylgja/alpinejs-dialog/README.md` |
 | `src/content/library/extensions/sass-extend.md` | `~/Developer/fylgja/fylgja-sass/README.md` |
 | `src/content/library/extensions/preset-tailwind.md` | `~/Developer/fylgja/tailwindcss/README.md` |
+| `src/content/library/extensions/astro.md` | `~/Developer/fylgja/astro/README.md` and `docs/` |
 | `src/content/library/extensions/preset-unocss.md` | (no repo yet, it's a `draft: true` stub, skip) |
 
 If a mapped local path doesn't exist (the repo isn't cloned locally), report it as skipped
