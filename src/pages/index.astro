@@ -5,7 +5,6 @@ import SkipLink from "@fylgja/astro/components/SkipLink.astro";
 import Hero from "@/components/Hero.astro";
 import HeroReadmore from "@/components/HeroReadmore.astro";
 import Heading from "@/components/Heading.astro";
-import Card from "@/components/Card.astro";
 import HomeFeatures from "@/components/HomeFeatures.astro";
 import HomePackages from "@/components/HomePackages.astro";
 import { entries as uiEntries } from "@/pages/ui/_collection.ts";
@@ -133,23 +132,21 @@ const stack = [
 			aria-label="Plug into your stack"
 		>
 			<Heading title="Plug into your stack" tagline="Integrations" />
-			<ul role="list" class="grid-cols gap" style="--md_grid-cols: 3">
+			<ul role="list" class="grid-cols gap" style="--md_grid-cols: 3; --gap: var(--size-10); --md_gap: var(--size-12)">
 				{
 					stack.map(({ title: name, body, href, link, status }) => (
-						<li>
-							<Card style="block-size: 100%">
-								<h3 class="flex align gap-sm" style="--h3-size: 1.25rem">
-									<span>{name}</span>
-									{status && <span class="badge">{status}</span>}
-								</h3>
-								<p>{body}</p>
-								{href && (
-									<a href={href} class="inline-flex align gap-sm" style="--align: center start">
-										<span>{link}</span>
-										<ArrowRight width="16" height="16" aria-hidden="true" />
-									</a>
-								)}
-							</Card>
+						<li class="stack-item flow" style="--flow: 0.5rem">
+							<h3 class="flex align gap-sm" style="--h3-size: 1.25rem; --align: center start">
+								<span>{name}</span>
+								{status && <span class="badge">{status}</span>}
+							</h3>
+							<p>{body}</p>
+							{href && (
+								<a href={href} class="inline-flex align gap-sm" style="--align: center start">
+									<span>{link}</span>
+									<ArrowRight width="16" height="16" aria-hidden="true" />
+								</a>
+							)}
 						</li>
 					))
 				}
@@ -185,6 +182,15 @@ const stack = [
 			filter: blur(120px);
 			border-radius: 50%;
 			opacity: 60%;
+		}
+	}
+
+	.stack-item {
+		padding-block-start: var(--size-6);
+		border-block-start: 1px solid var(--border-color-fade);
+
+		p {
+			color: var(--text-color-muted);
 		}
 	}
 
