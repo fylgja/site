@@ -1,6 +1,4 @@
 import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
-import mdx from "@astrojs/mdx";
 import fylgja from "@fylgja/astro";
 import { uiCategories } from "./src/ui-categories";
 
@@ -12,16 +10,7 @@ const uiCategoryRedirects = Object.fromEntries(
 
 export default defineConfig({
 	site: "https://fylgja.dev",
-	integrations: [sitemap(), mdx(), fylgja({ autoInclude: false })],
-	vite: {
-		customLogger: {
-			...globalThis.VITE_LOGGER,
-			warn(msg) {
-				if (msg.includes("target-current")) return;
-				console.warn(msg);
-			},
-		},
-	},
+	integrations: [fylgja({ autoInclude: false })],
 	redirects: {
 		// Handy links
 		"/git/": "https://github.com/fylgja",
