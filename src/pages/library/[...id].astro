@@ -4,7 +4,7 @@ import Layout from "@/layouts/DocsLayout.astro";
 import MetaVersion from "@/components/MetaVersion.astro";
 import collection, { socialImages } from "./_collection.ts";
 import EditWithGithub from "@/components/EditWithGithub.astro";
-import BreadCrumbs from "@/components/BreadCrumbs.astro";
+import Breadcrumbs from "@fylgja/astro/components/Breadcrumbs.astro";
 import Faq from "@/components/Faq.astro";
 
 export async function getStaticPaths() {
@@ -35,7 +35,7 @@ const toc = faq?.length ? [...headings, { depth: 2, slug: "faq", text: "FAQ" }] 
 	<Content />
 	<Faq faq={faq} />
 	<aside class="flex-wrap align gap text-muted" style="--my: 3rem 0" aria-label="Additional Meta">
-		<BreadCrumbs class="hidden md:flex" />
+		<Breadcrumbs back={false} class="hidden md:flex" />
 		{entry.filePath && <EditWithGithub pathUrl={entry.filePath} class="text-sm italic" />}
 	</aside>
 </Layout>

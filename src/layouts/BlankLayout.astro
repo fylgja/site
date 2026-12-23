@@ -4,10 +4,10 @@ import siteConfig from "@/site.config";
 import defaultSocialImage from "@/assets/social/default.png";
 import siteLogo from "@/assets/logo.svg";
 import Head from "@/components/Head.astro";
-import Schema from "@/components/Schema.astro";
+import Schema from "@fylgja/astro/components/Schema.astro";
 import SchemaCrumbs from "@/components/SchemaCrumbs.astro";
-import Speculation from "@/components/Speculation.astro";
-import type { SpeculationType } from "@/components/Speculation.astro";
+import Speculation from "@fylgja/astro/components/Speculation.astro";
+import type { SpeculationRule } from "@fylgja/astro/components/Speculation.astro";
 import ServiceWorker from "@/components/ServiceWorker.astro";
 
 interface Props {
@@ -19,8 +19,8 @@ interface Props {
 	lang?: string;
 	dir?: "ltr" | "rtl";
 	speculationrules?: {
-		prerender?: SpeculationType[];
-		prefetch?: SpeculationType[];
+		prerender?: SpeculationRule[];
+		prefetch?: SpeculationRule[];
 	};
 }
 
