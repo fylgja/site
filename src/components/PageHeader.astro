@@ -4,7 +4,7 @@ import Logo from "@/assets/logo.svg?raw";
 import BrandMenu from "@/components/BrandMenu.astro";
 import Offcanvas from "@/components/Offcanvas.astro";
 import Search from "@/components/Search";
-import ThemeToggle from "./ThemeToggle.astro";
+import ThemeToggle from "@fylgja/astro/components/ThemeToggle.astro";
 import IconGithub from "@/assets/icons/github.svg";
 import IconBluesky from "@/assets/icons/bluesky.svg";
 import { isCurrentPage } from "@/utils";
@@ -111,6 +111,7 @@ const mobileMenuHighlists = [
 					))
 				}
 			</nav>
+			<ThemeToggle variant="button" storageKey="theme-preference" />
 			<Offcanvas style="--p: 0">
 				<div class="flex-col h-full">
 					<div class="menu-header flow-unset text-end" style="--py: 1rem 0; --px: 1rem">
@@ -168,16 +169,13 @@ const mobileMenuHighlists = [
 							</div>
 						</slot>
 					</div>
-					<div class="flex-wrap align gap" style="--py: 0 1rem; --px: 1rem">
-						<div class="inline-flex align gap-sm">
-							<a href={siteConfig.socials.github} class="btn">
-								<IconGithub aria-label="Checkout the Fylgja CSS Github page" />
-							</a>
-							<a href={siteConfig.socials.bluesky} class="btn">
-								<IconBluesky aria-label="Checkout the Fylgja CSS Bluesky page" />
-							</a>
-						</div>
-						<ThemeToggle />
+					<div class="flex align gap-sm" style="--py: 0 1rem; --px: 1rem">
+						<a href={siteConfig.socials.github} class="btn">
+							<IconGithub aria-label="Checkout the Fylgja CSS Github page" />
+						</a>
+						<a href={siteConfig.socials.bluesky} class="btn">
+							<IconBluesky aria-label="Checkout the Fylgja CSS Bluesky page" />
+						</a>
 					</div>
 				</div>
 			</Offcanvas>

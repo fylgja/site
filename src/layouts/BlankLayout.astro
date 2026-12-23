@@ -60,7 +60,7 @@ const {
 		sitemap="/sitemap-index.xml"
 		rss={new URL("rss.xml", Astro.site)}
 		colorScheme="light"
-		themeStorageKey={false}
+		themeStorageKey="theme-preference"
 	>
 		{Object.values(socials).map((item) => <link href={item} rel="me" />)}
 		<Schema
@@ -117,18 +117,6 @@ const {
 		<SchemaCrumbs />
 		<slot name="head" />
 		<Speculation rules={speculationrules} />
-		<script is:inline>
-			function getColorScheme() {
-				const preference = localStorage.getItem("theme-preference");
-				return preference
-					? preference
-					: window.matchMedia("(prefers-color-scheme: dark)").matches
-						? "dark"
-						: "light";
-			}
-
-			document.documentElement.setAttribute("data-theme", getColorScheme());
-		</script>
 		{isProd && <ServiceWorker />}
 	</Head>
 	<body>
