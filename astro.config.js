@@ -2,7 +2,6 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import fylgja from "@fylgja/astro";
-import { animationTimelineFix } from "./lightningcss-fixes";
 import { uiCategories } from "./src/ui-categories";
 
 // UI category folders (e.g. /ui/overlays/) are not real pages; send them to the
@@ -15,9 +14,6 @@ export default defineConfig({
 	site: "https://fylgja.dev",
 	integrations: [sitemap(), mdx(), fylgja({ autoInclude: false })],
 	vite: {
-		css: {
-			postcss: { plugins: [animationTimelineFix] },
-		},
 		customLogger: {
 			...globalThis.VITE_LOGGER,
 			warn(msg) {
