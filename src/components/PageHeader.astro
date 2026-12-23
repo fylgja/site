@@ -5,8 +5,6 @@ import BrandMenu from "@/components/BrandMenu.astro";
 import Offcanvas from "@/components/Offcanvas.astro";
 import Search from "@/components/Search";
 import ThemeToggle from "@fylgja/astro/components/ThemeToggle.astro";
-import IconGithub from "@/assets/icons/github.svg";
-import IconBluesky from "@/assets/icons/bluesky.svg";
 import { isCurrentPage } from "@/utils";
 
 const { ...attr } = Astro.props;
@@ -47,6 +45,10 @@ const mobileMenu = [
 	{
 		label: "Blog",
 		path: "/blog/",
+	},
+	{
+		label: "GitHub",
+		path: siteConfig.socials.github,
 	},
 ];
 
@@ -168,14 +170,6 @@ const mobileMenuHighlists = [
 								}
 							</div>
 						</slot>
-					</div>
-					<div class="flex align gap-sm" style="--py: 0 1rem; --px: 1rem">
-						<a href={siteConfig.socials.github} class="btn">
-							<IconGithub aria-label="Checkout the Fylgja CSS Github page" />
-						</a>
-						<a href={siteConfig.socials.bluesky} class="btn">
-							<IconBluesky aria-label="Checkout the Fylgja CSS Bluesky page" />
-						</a>
 					</div>
 				</div>
 			</Offcanvas>
