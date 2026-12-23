@@ -1,5 +1,5 @@
 ---
-import Tabs from "@/components/Tabs.astro";
+import Tabs from "@fylgja/astro/components/Tabs.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
 
 /**
@@ -40,15 +40,11 @@ const codeSrc = code.trim();
 const astroSrc = astro?.trim();
 const alpineSrc = alpine?.trim();
 
-// Deterministic id from the source so tab panels stay stable across builds.
-function hash(str: string) {
-	let h = 0;
-	for (let i = 0; i < str.length; i++) {
-		h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
-	}
-	return (h >>> 0).toString(36);
-}
-const uid = "preview-" + hash(codeSrc + (astroSrc ?? "") + (alpineSrc ?? ""));
+const tabs = [
+	{ label: "HTML" },
+	...(astroSrc ? [{ label: "Astro" }] : []),
+	...(alpineSrc ? [{ label: "Alpine" }] : []),
+];
 const hasTabs = !!astroSrc || !!alpineSrc;
 ---
 
@@ -60,35 +56,10 @@ const hasTabs = !!astroSrc || !!alpineSrc;
 	/>
 	{
 		hasTabs ? (
-			<Tabs class="component-preview-code">
-				<Fragment slot="tablist">
-					<button type="button" role="tab" aria-controls={`${uid}-html`}>
-						HTML
-					</button>
-					{astroSrc && (
-						<button type="button" role="tab" aria-controls={`${uid}-astro`}>
-							Astro
-						</button>
-					)}
-					{alpineSrc && (
-						<button type="button" role="tab" aria-controls={`${uid}-alpine`}>
-							Alpine
-						</button>
-					)}
-				</Fragment>
-				<div id={`${uid}-html`} role="tabpanel">
-					<CodeBlock lang="html" code={codeSrc} />
-				</div>
-				{astroSrc && (
-					<div id={`${uid}-astro`} role="tabpanel" hidden>
-						<CodeBlock lang="astro" code={astroSrc} />
-					</div>
-				)}
-				{alpineSrc && (
-					<div id={`${uid}-alpine`} role="tabpanel" hidden>
-						<CodeBlock lang="html" code={alpineSrc} />
-					</div>
-				)}
+			<Tabs items={tabs} label="Source code" class="component-preview-code">
+				<CodeBlock slot="html" lang="html" code={codeSrc} />
+				{astroSrc && <CodeBlock slot="astro" lang="astro" code={astroSrc} />}
+				{alpineSrc && <CodeBlock slot="alpine" lang="html" code={alpineSrc} />}
 			</Tabs>
 		) : (
 			<div class="component-preview-code">

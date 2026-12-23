@@ -33,7 +33,7 @@ faq:
 
 import ComponentPreview from "@/components/ComponentPreview.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
-import Tabs from "@/components/Tabs.astro";
+import Tabs from "@fylgja/astro/components/Tabs.astro";
 import example from "./example.html?raw";
 import snapslider from "./example-snapslider.html?raw";
 import snapsliderAlpine from "./example-alpine.html?raw";
@@ -68,17 +68,9 @@ Put the `data-prev` / `data-next` buttons before the track. The custom element
 needs `role="region"` and an `aria-label` to name the region; the Alpine version
 uses a `<section>` with an `aria-label`, which is a region landmark on its own.
 
-<Tabs>
-	<Fragment slot="tablist">
-		<button type="button" role="tab" aria-controls="snap-custom-element">Custom element</button>
-		<button type="button" role="tab" aria-controls="snap-alpine">Alpine.js</button>
-	</Fragment>
-	<div id="snap-custom-element" role="tabpanel">
-		<CodeBlock lang="html" code={snapslider.trim()} />
-	</div>
-	<div id="snap-alpine" role="tabpanel" hidden>
-		<CodeBlock lang="html" code={snapsliderAlpine.trim()} />
-	</div>
+<Tabs items={[{ label: "Custom element" }, { label: "Alpine.js", slot: "alpine" }]} label="Snap Slider source">
+	<CodeBlock slot="custom-element" lang="html" code={snapslider.trim()} />
+	<CodeBlock slot="alpine" lang="html" code={snapsliderAlpine.trim()} />
 </Tabs>
 
 ## Accessibility
