@@ -124,6 +124,7 @@ import siteConfig from "@/site.config";
 			"toast toast";
 		gap: var(--size-4);
 		align-items: start;
+		inline-size: 100%;
 		max-inline-size: 34rem;
 		margin-inline: auto;
 		text-align: start;
@@ -261,6 +262,13 @@ import siteConfig from "@/site.config";
 
 		.--toast {
 			rotate: -1deg;
+		}
+	}
+
+	@media (width >= 1024px) {
+		.showcase {
+			gap: var(--size-6);
+			max-inline-size: 40rem;
 		}
 	}
 
