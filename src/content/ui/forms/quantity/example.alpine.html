@@ -4,7 +4,7 @@
 		<button type="button" aria-label="Decrease quantity" :disabled="atMin" @click="decrease">
 			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
 		</button>
-		<input type="number" id="quantity" name="quantity" min="1" max="10" x-model.number="qty" class="text-center" style="--size-x: 4rem" />
+		<input type="number" id="quantity" name="quantity" value="1" min="1" max="10" @input="update" class="text-center" style="--size-x: 4rem" />
 		<button type="button" aria-label="Increase quantity" :disabled="atMax" @click="increase">
 			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
 		</button>
@@ -14,32 +14,41 @@
 <script>
 	document.addEventListener("alpine:init", () => {
 		Alpine.data("qtyField", () => ({
-			qty: 1,
-			// Read from the DOM, as the buttons bind before an x-ref on the input exists.
-			get input() {
+			qty: null,
+			init() {
+				this.update();
+			},
+			// Queried, as the buttons bind before an x-ref on the input would exist.
+			field() {
 				return this.$root.querySelector("input[type=number]");
-			},
-			get atMin() {
-				return this.isAt(this.input.min);
-			},
-			get atMax() {
-				return this.isAt(this.input.max);
 			},
 			isAt(limit) {
 				return limit !== "" && this.qty === Number(limit);
 			},
-			decrease() {
-				this.input.stepDown();
-				this.update();
+			atMin() {
+				return this.isAt(this.field().min);
 			},
-			increase() {
-				this.input.stepUp();
-				this.update();
+			atMax() {
+				return this.isAt(this.field().max);
 			},
 			update() {
-				this.qty = this.input.valueAsNumber;
+				this.qty = this.field().valueAsNumber;
+			},
+			decrease() {
+				this.field().stepDown();
+				this.step();
+			},
+			increase() {
+				this.field().stepUp();
+				this.step();
+			},
+			// Fires the events a typed value would, which also runs update().
+			step() {
+				const field = this.field();
+				field.dispatchEvent(new Event("input", { bubbles: true }));
+				field.dispatchEvent(new Event("change", { bubbles: true }));
 				// A disabled button drops focus, so it goes to the input instead of the page.
-				if (this.atMin || this.atMax) this.input.focus();
+				if (this.atMin() || this.atMax()) field.focus();
 			},
 		}));
 	});

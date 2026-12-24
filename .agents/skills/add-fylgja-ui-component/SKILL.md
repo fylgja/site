@@ -103,9 +103,12 @@ Use `<ComponentPreview>` (from `@/components/ComponentPreview.astro`) for every 
   component (`x-data="modal"`), registered with `Alpine.data()` in a `<script>` at
   the end of the snippet, inside an `alpine:init` listener. Directives only hold
   property or method names (`@click="close"`, `:disabled="atMax"`), never inline
-  assignments or calls with arguments. Per-element state goes in an `x-bind`
-  object (see the Tabs snippet). An empty `x-data` that only hosts a plugin
-  directive is fine.
+  assignments or calls with arguments. Derived values are plain methods, not
+  `get` accessors, since Alpine calls a method named in a binding and tracks it.
+  `x-model` is not available in the CSP build, so bind `:value` and update the
+  state from `@input` (or let a number input keep its own value). Per-element
+  state goes in an `x-bind` object (see the Tabs snippet). An empty `x-data` that
+  only hosts a plugin directive is fine.
 - `center` centers the preview contents (good when the demo is just a trigger).
 - The wrapper does not apply `flow`. Pass `previewClass="flow"` only when a demo
   stacks several visible elements that need spacing.
