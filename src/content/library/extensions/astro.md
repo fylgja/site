@@ -81,6 +81,7 @@ Every option takes `true`, `false`, or its own options object.
 | `markdown`    | `true`  | The Markdown plugins and features                                   |
 | `mdx`         | `true`  | Adds `@astrojs/mdx`                                                 |
 | `sitemap`     | `true`  | Adds `@astrojs/sitemap`, skipped when `site` is not set             |
+| `search`      | off     | `{ pagefind: true }` runs Pagefind after the build                  |
 | `autoInclude` | `true`  | Loads the stylesheet of each installed Fylgja package               |
 | `layer`       | `true`  | Loads those stylesheets in the `theme`, `base`, `components` and `utilities` layers |
 
@@ -104,6 +105,8 @@ fylgja({
 	sitemap: { changefreq: "weekly" },
 });
 ```
+
+The `search.pagefind` option needs the `pagefind` package. It indexes the built pages and makes Pagefind the default source of the `Search` component.
 
 ## Styling
 
@@ -152,6 +155,7 @@ import SkipLink from "@fylgja/astro/components/SkipLink.astro";
 | `Offcanvas`   | A panel that slides in from the side                           | [Offcanvas](/ui/overlays/offcanvas/)            |
 | `Pagination`  | Page links for a route that uses `paginate()`                  | [Pagination](/ui/navigation/pagination/)        |
 | `Schema`      | A JSON-LD block for structured data                            |                                                 |
+| `Search`      | A search dialog on a Pagefind index or a JSON index of your own |                                                 |
 | `Share`       | The share sheet, with copy link and email                      | [Menu](/ui/overlays/menu/)                      |
 | `SkipLink`    | A link past the navigation for keyboard users                  |                                                 |
 | `Speculation` | Speculation rules, so the browser can prerender the next page  |                                                 |
