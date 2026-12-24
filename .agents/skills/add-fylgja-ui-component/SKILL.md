@@ -99,6 +99,13 @@ Use `<ComponentPreview>` (from `@/components/ComponentPreview.astro`) for every 
   utility expresses, never the default.
 - `astro` and `alpine` props add reference-only source tabs; they are not rendered
   live, so a scripted variant belongs in a tab, not the live preview.
+- Alpine snippets must run on the Alpine CSP build. Every `x-data` names a
+  component (`x-data="modal"`), registered with `Alpine.data()` in a `<script>` at
+  the end of the snippet, inside an `alpine:init` listener. Directives only hold
+  property or method names (`@click="close"`, `:disabled="atMax"`), never inline
+  assignments or calls with arguments. Per-element state goes in an `x-bind`
+  object (see the Tabs snippet). An empty `x-data` that only hosts a plugin
+  directive is fine.
 - `center` centers the preview contents (good when the demo is just a trigger).
 - The wrapper does not apply `flow`. Pass `previewClass="flow"` only when a demo
   stacks several visible elements that need spacing.
