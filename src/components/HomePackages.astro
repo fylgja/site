@@ -47,15 +47,13 @@ const layouts = [
 
 	<li class="flow" style="--flow: 0.75rem">
 		<div class="demo flow" style="--flow: 1rem" data-layout-demo>
-			<fieldset class="flex gap-sm">
-				<legend class="sr-only">Layout utility</legend>
+			<div role="group" aria-label="Layout utility" class="input-group --merge" style="--size-x: fit-content">
 				{
 					layouts.map(({ value, classes }, i) => (
 						<label class="btn">
 							<input
 								type="radio"
 								name="layout-demo"
-								class="sr-only"
 								value={classes}
 								checked={i === 0}
 							/>
@@ -63,7 +61,7 @@ const layouts = [
 						</label>
 					))
 				}
-			</fieldset>
+			</div>
 			<div class="boxes flex gap-sm" data-layout-target aria-hidden="true">
 				<span>1</span>
 				<span>2</span>
@@ -171,14 +169,4 @@ const layouts = [
 		}
 	}
 
-	label:has(:focus-visible) {
-		outline: 2px solid var(--link-color);
-		outline-offset: 2px;
-	}
-
-	fieldset {
-		margin: 0;
-		padding: 0;
-		border: 0;
-	}
 </style>
