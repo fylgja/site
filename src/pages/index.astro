@@ -8,10 +8,9 @@ import HomeFeatures from "@/components/HomeFeatures.astro";
 import HomePackages from "@/components/HomePackages.astro";
 import { entries as uiEntries } from "@/pages/ui/_collection.ts";
 import avatarExample from "@/content/ui/data-display/avatar/example-group.html?raw";
-import barChartExample from "@/content/ui/data-display/bar-chart/example-vertical.html?raw";
-import barChartCss from "@/content/ui/data-display/bar-chart/example.css?raw";
-import barChartVerticalCss from "@/content/ui/data-display/bar-chart/example-vertical.css?raw";
-import reviewStarsExample from "@/content/ui/forms/review-stars/example.html?raw";
+import gaugeExample from "@/content/ui/data-display/gauge/example.html?raw";
+import gaugeCss from "@/content/ui/data-display/gauge/example.css?raw";
+import marqueeExample from "@/content/ui/sliders/marquee/example.html?raw";
 import { ArrowRight } from "@lucide/astro";
 import PageFooter from "@/components/PageFooter.astro";
 
@@ -23,8 +22,9 @@ const title = "Your CSS companion";
 // the build.
 const featured = [
 	{ id: "data-display/avatar", example: avatarExample },
-	{ id: "data-display/bar-chart", example: barChartExample, css: barChartCss + barChartVerticalCss },
-	{ id: "forms/review-stars", example: reviewStarsExample },
+	{ id: "data-display/gauge", example: gaugeExample, css: gaugeCss },
+	// Its h2 would land between the card h3s, so it becomes a paragraph here.
+	{ id: "sliders/marquee", example: marqueeExample.replace(/<h2([^>]*)>(.*?)<\/h2>/, "<p$1>$2</p>") },
 ]
 	.map(({ id, example, css }) => {
 		const entry = uiEntries.find((item) => item.id === id);
@@ -226,13 +226,13 @@ const stack = [
 
 	.ui-featured {
 		/* Subgrid rows, so every preview and caption lines up across the cards. */
-		li {
+		> li {
 			--row: span 2;
 			display: grid;
 			grid-template-rows: subgrid;
 		}
 
-		figure {
+		> li > figure {
 			grid-row: span 2;
 			display: grid;
 			grid-template-rows: subgrid;
@@ -253,18 +253,16 @@ const stack = [
 			background-color: var(--card-bg);
 		}
 
-		/* Fluid bars, so the chart fits whatever column it lands in. */
-		.bar-chart {
-			--bar-size: 100%;
+		:is(> li, > li > figure, .preview) {
+			min-inline-size: 0;
+		}
+
+		.preview > :has(.marquee) {
 			inline-size: 100%;
+		}
 
-			tbody {
-				--gap: 0.5rem;
-			}
-
-			tbody tr {
-				flex: 1;
-			}
+		.gauge {
+			--gauge-size: 6rem;
 		}
 	}
 
