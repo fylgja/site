@@ -18,7 +18,7 @@ const preflightSize = parts[0].size;
 const tools = ["Tailwind CSS", "UnoCSS", "Astro", "Your own CSS"];
 
 const customizeCode = `button {
-  --btn-bg: tomato;
+  --btn-bg: var(--brand);
   --btn-radius: 2rem;
 }`;
 ---
@@ -160,9 +160,9 @@ const customizeCode = `button {
 		}
 
 		.custom {
-			--btn-bg: tomato;
-			--btn-color: #000;
-			--btn-stroke: tomato;
+			--btn-bg: var(--brand);
+			--btn-color: var(--on-brand);
+			--btn-stroke: var(--brand);
 			--btn-radius: 2rem;
 		}
 	}
