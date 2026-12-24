@@ -2,23 +2,18 @@
 	navigation: auto;
 }
 
-/* Repeated on body, so a brand hue animated there (the homepage hue party) reaches every derived color. */
-:root,
-body {
+:root {
 	--brand: oklch(0.44 0.18 var(--brand-hue, 310));
 	--brand-fade: color-mix(in srgb, var(--brand), #0000 78%);
+	--on-brand: oklch(99% 0 0);
 	--form-active-color: var(--brand);
+	--form-error-color: #e00;
 	--control-checked-stroke: var(--brand);
 	--control-checked-bg: var(--brand);
-	--link-color: color-mix(in srgb, var(--brand) 65%, var(--root-fg));
-}
-
-:root {
-	--on-brand: oklch(99% 0 0);
-	--form-error-color: #e00;
 	--control-checked-color: var(--on-brand);
 	--text-color: var(--root-fg);
 	--text-color-muted: color-mix(in srgb, var(--root-fg) 76%, transparent);
+	--link-color: color-mix(in srgb, var(--brand) 65%, var(--root-fg));
 	--border-color-fade: color-mix(in srgb, var(--root-fg) 20%, transparent);
 	--code-stroke: color-mix(in srgb, currentcolor 20%, transparent);
 	--dialog-bg: color-mix(in oklab, var(--root-bg) 96%, white);
