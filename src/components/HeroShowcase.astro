@@ -72,10 +72,10 @@ import siteConfig from "@/site.config";
 <script>
 	const showcase = document.querySelector<HTMLElement>("[data-hero-showcase]");
 	const party = showcase?.querySelector<HTMLInputElement>('[data-hero-toggle="party"]');
-	// The hue themes the whole page through the brand token, the roundness only this preview.
+	// The hue themes the whole page through the brand token, the roundness the whole hero.
 	const targets: Record<string, [HTMLElement | null, string, string]> = {
 		hue: [document.documentElement, "--brand-hue", ""],
-		radius: [showcase, "--hero-radius", "px"],
+		radius: [showcase?.parentElement ?? null, "--hero-radius", "px"],
 	};
 
 	showcase?.addEventListener("input", (event) => {
@@ -107,8 +107,6 @@ import siteConfig from "@/site.config";
 
 <style>
 	.showcase {
-		--hero-radius: 8px;
-		--btn-radius: var(--hero-radius);
 		--form-radius: var(--hero-radius);
 		--toast-radius: var(--hero-radius);
 		--toast-style: var(--brand);
