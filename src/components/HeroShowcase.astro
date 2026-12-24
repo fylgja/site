@@ -48,7 +48,7 @@ import siteConfig from "@/site.config";
 			<span>Scoop corners</span>
 		</label>
 		<label class="--party flex align gap-sm text-sm" style="--align: center start">
-			<input type="checkbox" role="switch" data-hero-toggle="party" />
+			<input type="checkbox" role="switch" data-hero-toggle="party" checked />
 			<span>Hue party</span>
 		</label>
 		<label class="flow text-sm" style="--flow: 0.25rem">
@@ -62,15 +62,16 @@ import siteConfig from "@/site.config";
 		<span>Your changes have been saved.</span>
 	</div>
 
-	<button type="button" class="tile --notify flex align gap-sm text-sm" style="--align: center start" data-hero-notify>
+	<div class="tile --notify flex align gap-sm text-sm" style="--align: center start">
 		<Bell width="20" height="20" aria-hidden="true" />
-		<span data-hero-notify-label>3 new comments</span>
-		<span class="badge" data-hero-notify-badge>New</span>
-	</button>
+		<span>3 new comments</span>
+		<span class="badge">New</span>
+	</div>
 </div>
 
 <script>
 	const showcase = document.querySelector<HTMLElement>("[data-hero-showcase]");
+	const party = showcase?.querySelector<HTMLInputElement>('[data-hero-toggle="party"]');
 	// The hue themes the whole page through the brand token, the roundness only this preview.
 	const targets: Record<string, [HTMLElement | null, string, string]> = {
 		hue: [document.documentElement, "--brand-hue", ""],
@@ -79,29 +80,21 @@ import siteConfig from "@/site.config";
 
 	showcase?.addEventListener("input", (event) => {
 		if (!(event.target instanceof HTMLInputElement)) return;
-		const target = targets[event.target.dataset.heroControl ?? ""];
+		const control = event.target.dataset.heroControl ?? "";
+		const target = targets[control];
 		if (!target) return;
 
 		const [element, name, unit] = target;
 		element?.style.setProperty(name, event.target.value + unit);
+		// Picking a hue by hand ends the party, otherwise the animation overrides the slider.
+		if (control === "hue" && party) party.checked = false;
 	});
-
-	const toggles: Record<string, [HTMLElement | null, string]> = {
-		scoop: [showcase, "data-hero-scoop"],
-		party: [document.documentElement, "data-hero-party"],
-	};
 
 	showcase?.addEventListener("change", (event) => {
 		if (!(event.target instanceof HTMLInputElement)) return;
-		const [element, attribute] = toggles[event.target.dataset.heroToggle ?? ""] ?? [];
-		element?.toggleAttribute(attribute ?? "", event.target.checked);
-	});
-
-	const notify = showcase?.querySelector<HTMLButtonElement>("[data-hero-notify]");
-	notify?.addEventListener("click", () => {
-		notify.querySelector("[data-hero-notify-badge]")?.remove();
-		const label = notify.querySelector("[data-hero-notify-label]");
-		if (label) label.textContent = "All caught up";
+		if (event.target.dataset.heroToggle === "scoop") {
+			showcase.toggleAttribute("data-hero-scoop", event.target.checked);
+		}
 	});
 </script>
 
@@ -178,15 +171,17 @@ import siteConfig from "@/site.config";
 		}
 	}
 
-	/* html already runs the scroll-hue animation from the homepage, so both are listed. */
-	:global(html[data-hero-party]) {
-		animation: scroll-hue, hue-party 6s linear infinite;
-	}
+	@media (prefers-reduced-motion: no-preference) {
+		/* html already runs the scroll-hue animation from the homepage, so both are listed. */
+		:global(html:has([data-hero-toggle="party"]:checked)) {
+			animation: scroll-hue, hue-party 20s linear infinite;
+		}
 
-	/* Kept apart so the minifier cannot fold the timeline into the shorthand. */
-	@supports (animation-timeline: scroll()) {
-		:global(html[data-hero-party]) {
-			animation-timeline: scroll(), auto;
+		/* Kept apart so the minifier cannot fold the timeline into the shorthand. */
+		@supports (animation-timeline: scroll()) {
+			:global(html:has([data-hero-toggle="party"]:checked)) {
+				animation-timeline: scroll(), auto;
+			}
 		}
 	}
 
@@ -221,13 +216,6 @@ import siteConfig from "@/site.config";
 	}
 
 	.--notify {
-		--btn-bg: color-mix(in oklab, var(--root-bg) 88%, transparent);
-		--btn-color: var(--root-fg);
-		--btn-stroke: var(--border-color-fade);
-		--btn-px: var(--size-4);
-		--btn-py: var(--size-4);
-		--btn-font-weight: normal;
-		--btn-radius: calc(var(--hero-radius) * 1.5);
 		grid-area: notify;
 		justify-self: center;
 	}
