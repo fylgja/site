@@ -113,6 +113,15 @@ const {
 			}}
 		/>
 		<SchemaCrumbs />
+		<script is:inline>
+			try {
+				const hue = localStorage.getItem("brand-hue");
+				if (hue) {
+					document.documentElement.style.setProperty("--brand-hue", hue);
+					document.documentElement.style.setProperty("--hero-hue", hue);
+				}
+			} catch {}
+		</script>
 		<slot name="head" />
 		<Speculation rules={speculationrules} />
 		{isProd && <ServiceWorker />}

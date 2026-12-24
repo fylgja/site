@@ -19,6 +19,10 @@ import siteConfig from "@/site.config";
 			<span class="text-sm">Roundness</span>
 			<input type="range" min="0" max="24" value="8" data-hero-control="radius" />
 		</label>
+		<label class="flex align gap-sm text-sm" style="--align: center start">
+			<input type="checkbox" data-hero-save-hue />
+			<span>Remember this hue</span>
+		</label>
 	</form>
 
 	<div class="tile --profile flow" style="--flow: 0.75rem">
@@ -51,10 +55,6 @@ import siteConfig from "@/site.config";
 			<input type="checkbox" role="switch" data-hero-toggle="party" checked />
 			<span>Hue party</span>
 		</label>
-		<label class="flow text-sm" style="--flow: 0.25rem">
-			<span>Storage</span>
-			<meter min="0" max="100" low="70" high="90" optimum="20" value="64">64%</meter>
-		</label>
 	</div>
 
 	<div class="toast --toast" role="presentation">
@@ -72,6 +72,27 @@ import siteConfig from "@/site.config";
 <script>
 	const showcase = document.querySelector<HTMLElement>("[data-hero-showcase]");
 	const party = showcase?.querySelector<HTMLInputElement>('[data-hero-toggle="party"]');
+	const hue = showcase?.querySelector<HTMLInputElement>('[data-hero-control="hue"]');
+	const saveHue = showcase?.querySelector<HTMLInputElement>("[data-hero-save-hue]");
+	const hueKey = "brand-hue";
+
+	/**
+	 * Stores the picked hue when remembering is on, and forgets it otherwise.
+	 */
+	const storeHue = () => {
+		try {
+			if (saveHue?.checked && hue) localStorage.setItem(hueKey, hue.value);
+			else localStorage.removeItem(hueKey);
+		} catch {}
+	};
+
+	try {
+		const saved = localStorage.getItem(hueKey);
+		if (saved && hue && saveHue) {
+			hue.value = saved;
+			saveHue.checked = true;
+		}
+	} catch {}
 	// The hue themes the whole page through the brand token, the roundness the whole hero.
 	const targets: Record<string, [HTMLElement | null, string, string]> = {
 		hue: [document.documentElement, "--brand-hue", ""],
@@ -90,6 +111,7 @@ import siteConfig from "@/site.config";
 			// The party starts from the picked hue, and picking one ends a running party.
 			document.documentElement.style.setProperty("--hero-hue", event.target.value);
 			if (party) party.checked = false;
+			storeHue();
 		}
 	});
 
@@ -99,6 +121,7 @@ import siteConfig from "@/site.config";
 
 	showcase?.addEventListener("change", (event) => {
 		if (!(event.target instanceof HTMLInputElement)) return;
+		if (event.target === saveHue) storeHue();
 		if (event.target.dataset.heroToggle === "scoop") {
 			showcase.toggleAttribute("data-hero-scoop", event.target.checked);
 		}
