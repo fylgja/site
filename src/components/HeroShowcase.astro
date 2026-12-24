@@ -172,16 +172,19 @@ import siteConfig from "@/site.config";
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* html already runs the scroll-hue animation from the homepage, so both are listed. */
-		:global(html:has([data-hero-toggle="party"]:checked)) {
-			animation: scroll-hue, hue-party 20s linear infinite;
+		:global(body:has([data-hero-toggle="party"]:checked)) {
+			animation: hue-party 20s linear infinite;
 		}
+	}
 
-		/* Kept apart so the minifier cannot fold the timeline into the shorthand. */
-		@supports (animation-timeline: scroll()) {
-			:global(html:has([data-hero-toggle="party"]:checked)) {
-				animation-timeline: scroll(), auto;
-			}
+	:global(html) {
+		container-type: scroll-state;
+	}
+
+	/* No need to keep repainting the page once the hero is scrolled away. */
+	@container scroll-state(scrollable: top) {
+		:global(body:has([data-hero-toggle="party"]:checked)) {
+			animation-play-state: paused;
 		}
 	}
 
