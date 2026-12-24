@@ -1,5 +1,6 @@
 ---
-import { Check, Bell } from "@lucide/astro";
+import { Check, Bell, Star } from "@lucide/astro";
+import siteConfig from "@/site.config";
 ---
 
 <div class="showcase" data-hero-showcase>
@@ -23,22 +24,22 @@ import { Check, Bell } from "@lucide/astro";
 	<div class="tile --profile flow" style="--flow: 0.75rem">
 		<div class="flex align gap-sm flow-none" style="--align: center start">
 			<img
-				class="round object-cover flex-none"
+				class="round flex-none"
 				style="--size: 2.75rem"
-				src="/images/placeholders/fox.webp"
+				src="/icon-filled.svg"
 				alt=""
-				width="96"
-				height="96"
+				width="44"
+				height="44"
 			/>
 			<p class="flow-none">
-				<strong class="block">Lorum Acme</strong>
-				<span class="text-sm text-muted">Frontend developer</span>
+				<strong class="block">Fylgja</strong>
+				<span class="text-sm text-muted">fylgja/fylgja</span>
 			</p>
 		</div>
-		<div class="flex-wrap gap-sm">
-			<button type="button" class="btn --primary flex-auto" aria-pressed="false" data-hero-follow>Follow</button>
-			<button type="button" class="flex-auto">Message</button>
-		</div>
+		<a href={`${siteConfig.socials.github}/fylgja`} class="btn --primary w-full">
+			<Star width="18" height="18" aria-hidden="true" />
+			<span>Star<span class="sr-only"> Fylgja on GitHub</span></span>
+		</a>
 	</div>
 
 	<div class="tile --settings flow" style="--flow: 0.75rem">
@@ -85,39 +86,15 @@ import { Check, Bell } from "@lucide/astro";
 		element?.style.setProperty(name, event.target.value + unit);
 	});
 
-	const hue = showcase?.querySelector<HTMLInputElement>('[data-hero-control="hue"]');
-	let party = 0;
-
-	/**
-	 * Spins the brand hue a full turn every six seconds and moves the hue slider along with it.
-	 * @param current Hue to continue from
-	 * @param last Timestamp of the previous frame
-	 */
-	const spinHue = (current: number, last: number) => {
-		party = requestAnimationFrame((now) => {
-			const next = (current + (now - last) * 0.06) % 360;
-			document.documentElement.style.setProperty("--brand-hue", String(next));
-			if (hue) hue.value = String(next);
-			spinHue(next, now);
-		});
+	const toggles: Record<string, [HTMLElement | null, string]> = {
+		scoop: [showcase, "data-hero-scoop"],
+		party: [document.documentElement, "data-hero-party"],
 	};
 
 	showcase?.addEventListener("change", (event) => {
 		if (!(event.target instanceof HTMLInputElement)) return;
-		const { checked, dataset } = event.target;
-
-		if (dataset.heroToggle === "scoop") showcase.toggleAttribute("data-hero-scoop", checked);
-		if (dataset.heroToggle === "party") {
-			cancelAnimationFrame(party);
-			if (checked) spinHue(Number(hue?.value ?? 310), performance.now());
-		}
-	});
-
-	const follow = showcase?.querySelector<HTMLButtonElement>("[data-hero-follow]");
-	follow?.addEventListener("click", () => {
-		const pressed = follow.getAttribute("aria-pressed") !== "true";
-		follow.setAttribute("aria-pressed", String(pressed));
-		follow.textContent = pressed ? "Following" : "Follow";
+		const [element, attribute] = toggles[event.target.dataset.heroToggle ?? ""] ?? [];
+		element?.toggleAttribute(attribute ?? "", event.target.checked);
 	});
 
 	const notify = showcase?.querySelector<HTMLButtonElement>("[data-hero-notify]");
@@ -183,6 +160,33 @@ import { Check, Bell } from "@lucide/astro";
 	@supports not (corner-shape: scoop) {
 		.--scoop {
 			display: none;
+		}
+	}
+
+	@property --brand-hue {
+		syntax: "<number>";
+		inherits: true;
+		initial-value: 310;
+	}
+
+	@keyframes hue-party {
+		from {
+			--brand-hue: 0;
+		}
+		to {
+			--brand-hue: 360;
+		}
+	}
+
+	/* html already runs the scroll-hue animation from the homepage, so both are listed. */
+	:global(html[data-hero-party]) {
+		animation: scroll-hue, hue-party 6s linear infinite;
+	}
+
+	/* Kept apart so the minifier cannot fold the timeline into the shorthand. */
+	@supports (animation-timeline: scroll()) {
+		:global(html[data-hero-party]) {
+			animation-timeline: scroll(), auto;
 		}
 	}
 
