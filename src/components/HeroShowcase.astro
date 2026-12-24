@@ -86,8 +86,15 @@ import siteConfig from "@/site.config";
 
 		const [element, name, unit] = target;
 		element?.style.setProperty(name, event.target.value + unit);
-		// Picking a hue by hand ends the party, otherwise the animation overrides the slider.
-		if (control === "hue" && party) party.checked = false;
+		if (control === "hue") {
+			// The party starts from the picked hue, and picking one ends a running party.
+			document.documentElement.style.setProperty("--hero-hue", event.target.value);
+			if (party) party.checked = false;
+		}
+	});
+
+	document.documentElement.addEventListener("animationend", (event) => {
+		if (event.animationName === "hue-party" && party) party.checked = false;
 	});
 
 	showcase?.addEventListener("change", (event) => {
@@ -164,10 +171,10 @@ import siteConfig from "@/site.config";
 
 	@keyframes hue-party {
 		from {
-			--brand-hue: 0;
+			--brand-hue: var(--hero-hue, 310);
 		}
 		to {
-			--brand-hue: 360;
+			--brand-hue: calc(var(--hero-hue, 310) + 360);
 		}
 	}
 
@@ -175,7 +182,7 @@ import siteConfig from "@/site.config";
 		/* html already runs the scroll-hue animation from the homepage, so both are listed. */
 		:global(html:has([data-hero-toggle="party"]:checked)) {
 			/* Stepped, so color transitions elsewhere can finish between hue changes. */
-			animation: scroll-hue, hue-party 20s steps(90) infinite;
+			animation: scroll-hue, hue-party 20s steps(90);
 		}
 
 		/* Kept apart so the minifier cannot fold the timeline into the shorthand. */
