@@ -4,7 +4,7 @@
 		<button type="button" aria-label="Decrease quantity" :disabled="atMin" @click="decrease">
 			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
 		</button>
-		<input type="number" id="quantity" name="quantity" value="1" min="1" max="10" @input="update" class="text-center" style="--size-x: 4rem" />
+		<input type="number" id="quantity" name="quantity" min="1" max="10" :value="qty" @input="update" class="text-center" style="--size-x: 4rem" />
 		<button type="button" aria-label="Increase quantity" :disabled="atMax" @click="increase">
 			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
 		</button>
@@ -14,16 +14,13 @@
 <script>
 	document.addEventListener("alpine:init", () => {
 		Alpine.data("qtyField", () => ({
-			qty: null,
-			init() {
-				this.update();
-			},
+			qty: "1",
 			// Queried, as the buttons bind before an x-ref on the input would exist.
 			field() {
 				return this.$root.querySelector("input[type=number]");
 			},
 			isAt(limit) {
-				return limit !== "" && this.qty === Number(limit);
+				return limit !== "" && this.qty !== "" && Number(this.qty) === Number(limit);
 			},
 			atMin() {
 				return this.isAt(this.field().min);
@@ -32,7 +29,8 @@
 				return this.isAt(this.field().max);
 			},
 			update() {
-				this.qty = this.field().valueAsNumber;
+				// The string, as a number would write NaN back and wipe a value still being typed.
+				this.qty = this.field().value;
 			},
 			decrease() {
 				this.field().stepDown();
