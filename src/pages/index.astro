@@ -8,7 +8,9 @@ import HomeFeatures from "@/components/HomeFeatures.astro";
 import HomePackages from "@/components/HomePackages.astro";
 import { entries as uiEntries } from "@/pages/ui/_collection.ts";
 import avatarExample from "@/content/ui/data-display/avatar/example-group.html?raw";
-import buttonGroupExample from "@/content/ui/actions/button-group/example.html?raw";
+import barChartExample from "@/content/ui/data-display/bar-chart/example-vertical.html?raw";
+import barChartCss from "@/content/ui/data-display/bar-chart/example.css?raw";
+import barChartVerticalCss from "@/content/ui/data-display/bar-chart/example-vertical.css?raw";
 import reviewStarsExample from "@/content/ui/forms/review-stars/example.html?raw";
 import { ArrowRight } from "@lucide/astro";
 import PageFooter from "@/components/PageFooter.astro";
@@ -21,12 +23,12 @@ const title = "Your CSS companion";
 // the build.
 const featured = [
 	{ id: "data-display/avatar", example: avatarExample },
-	{ id: "actions/button-group", example: buttonGroupExample },
+	{ id: "data-display/bar-chart", example: barChartExample, css: barChartCss + barChartVerticalCss },
 	{ id: "forms/review-stars", example: reviewStarsExample },
 ]
-	.map(({ id, example }) => {
+	.map(({ id, example, css }) => {
 		const entry = uiEntries.find((item) => item.id === id);
-		return entry ? { href: `/ui/${id}/`, example, ...entry.data } : null;
+		return entry ? { href: `/ui/${id}/`, example, css, ...entry.data } : null;
 	})
 	.filter(Boolean);
 
@@ -107,10 +109,11 @@ const stack = [
 				tagline="Fylgja UI"
 				body={`${uiEntries.length} components built on plain, accessible HTML. Paste one into any project, in any framework, and style it with the tokens you already have.`}
 			/>
-			<ul role="list" class="ui-featured grid-cols gap" style="--md_grid-cols: 3">
+			<ul role="list" class="ui-featured grid-cols gap" style="--lg_grid-cols: 3">
 				{
-					featured.map(({ href, title: name, description, example }) => (
+					featured.map(({ href, title: name, description, example, css }) => (
 						<li>
+							{css && <style is:inline set:html={css} />}
 							<figure>
 								<div class="preview" set:html={example} />
 								<figcaption class="flow" style="--flow: 0.5rem">
@@ -222,7 +225,18 @@ const stack = [
 	}
 
 	.ui-featured {
+		/* Subgrid rows, so every preview and caption lines up across the cards. */
+		li {
+			--row: span 2;
+			display: grid;
+			grid-template-rows: subgrid;
+		}
+
 		figure {
+			grid-row: span 2;
+			display: grid;
+			grid-template-rows: subgrid;
+			row-gap: var(--size-5);
 			margin: 0;
 		}
 
@@ -239,8 +253,18 @@ const stack = [
 			background-color: var(--card-bg);
 		}
 
-		figcaption {
-			margin-block-start: var(--size-5);
+		/* Fluid bars, so the chart fits whatever column it lands in. */
+		.bar-chart {
+			--bar-size: 100%;
+			inline-size: 100%;
+
+			tbody {
+				--gap: 0.5rem;
+			}
+
+			tbody tr {
+				flex: 1;
+			}
 		}
 	}
 
