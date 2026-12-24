@@ -2,8 +2,8 @@
 import siteConfig from "@/site.config";
 import Logo from "@/assets/logo.svg?raw";
 import BrandMenu from "@/components/BrandMenu.astro";
-import Offcanvas from "@/components/Offcanvas.astro";
-import Search from "@/components/Search";
+import Offcanvas from "@fylgja/astro/components/Offcanvas.astro";
+import Search from "@fylgja/astro/components/Search.astro";
 import ThemeToggle from "@fylgja/astro/components/ThemeToggle.astro";
 import { isCurrentPage } from "@/utils";
 
@@ -93,7 +93,11 @@ const mobileMenuHighlists = [
 				<Fragment set:html={Logo} />
 			</a>
 		</BrandMenu>
-		<Search style="--mx: auto 0; --md_mx: 0; --md_size-x: min(100%, 22rem);" />
+		<Search
+			placeholder="Search docs, library and UI…"
+			idleText="Type to search the documentation."
+			style="--mx: auto 0; --md_mx: 0; --md_size-x: min(100%, 22rem);"
+		/>
 		<div class="flex gap align">
 			<nav
 				id="desktop-menu"
@@ -114,37 +118,39 @@ const mobileMenuHighlists = [
 				}
 			</nav>
 			<ThemeToggle variant="button" />
-			<Offcanvas style="--p: 0">
-				<div class="flex-col h-full">
-					<div class="menu-header flow-unset text-end" style="--py: 1rem 0; --px: 1rem">
-						<button
-							data-close
-							aria-label="Close Mobile Menu Drawer"
-							style="--btn-stroke: #0000"
-						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="24"
-								height="24"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							>
-								<path d="M18 6 6 18"></path>
-								<path d="m6 6 12 12"></path>
-							</svg>
-						</button>
+			<Offcanvas title="Menu" label="Open the menu" style="--dialog-px: 0.5rem">
+				<svg
+					slot="trigger"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 6h16M4 12h16M4 18h16" />
+				</svg>
+				<div class="flex-col divide-y flow">
+					<div class="menu">
+						{
+							mobileMenu.map((item) => (
+								<a
+									href={item.path}
+									aria-current={isCurrentPage(item.path, currentPath)}
+									class="btn"
+								>
+									{item.label}
+								</a>
+							))
+						}
 					</div>
-					<div
-						class="flex-col flex-auto divide-y flow scroll-y scroll-mask"
-						style="--p: 0.5rem"
-					>
+					<slot name="mobile-menu">
 						<div class="menu">
 							{
-								mobileMenu.map((item) => (
+								mobileMenuHighlists.map((item) => (
 									<a
 										href={item.path}
 										aria-current={isCurrentPage(item.path, currentPath)}
@@ -155,22 +161,7 @@ const mobileMenuHighlists = [
 								))
 							}
 						</div>
-						<slot name="mobile-menu">
-							<div class="menu">
-								{
-									mobileMenuHighlists.map((item) => (
-										<a
-											href={item.path}
-											aria-current={isCurrentPage(item.path, currentPath)}
-											class="btn"
-										>
-											{item.label}
-										</a>
-									))
-								}
-							</div>
-						</slot>
-					</div>
+					</slot>
 				</div>
 			</Offcanvas>
 		</div>
@@ -202,6 +193,11 @@ const mobileMenuHighlists = [
 			--page-header-stroke: #0000;
 			box-shadow: var(--shadow-4);
 		}
+	}
+
+	/* The Offcanvas trigger renders inside the component, so the scoped class cannot reach it. */
+	.page-header :global(button[commandfor]) {
+		--btn-stroke: transparent;
 	}
 
 	#desktop-menu a[aria-current="page"] {

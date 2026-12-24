@@ -1,7 +1,8 @@
 import { getCollection, render } from "astro:content";
+import type { SearchRecord } from "@fylgja/astro/components/Search.astro";
 
 /**
- * Static search index, built once at build time and fetched by <site-search>
+ * Static search index, built once at build time and fetched by the Search component
  * the first time a reader opens the search dialog.
  *
  * A page contributes one record for itself and one per heading, so a hit can
@@ -9,24 +10,6 @@ import { getCollection, render } from "astro:content";
  * declares about itself. Keys are single letters to keep the payload small,
  * since the whole index is downloaded in one go.
  */
-type SearchRecord = {
-	/** Page url, with the section anchor when the chunk sits under a heading */
-	u: string;
-	/** Page title */
-	t: string;
-	/** Collection label, shown as the result's group */
-	s: string;
-	/** Heading this chunk belongs to, absent for the intro chunk of a page */
-	h?: string;
-	/** Plain text searched against and used for the result snippet */
-	c: string;
-	/** Lowercase terms from `keywords`, weighted like the title. Page level only. */
-	k?: string[];
-	/** Lowercase `tags`, weighted above prose but below the title. Page level only. */
-	g?: string[];
-	/** Score multiplier from `searchBoost`, omitted when it is the default 1 */
-	b?: number;
-};
 
 /** `weight` scales every record of a collection, to rank one above another. */
 const SOURCES = [
