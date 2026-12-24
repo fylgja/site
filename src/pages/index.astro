@@ -254,39 +254,8 @@ const stack = [
 		}
 	}
 
-	@keyframes scroll-hue {
-		from {
-			--hue: var(--hue-start);
-		}
-		to {
-			--hue: var(--hue-end);
-		}
-	}
-
 	html {
 		--hue-indent: 0;
-		--hue-start: var(--hue-blue);
-		--hue-end: var(--hue-orange);
-		animation: scroll-hue;
-		animation-timeline: scroll();
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:root {
-			--hue-start: var(--hue-orange);
-			--hue-end: var(--hue-indigo);
-		}
-	}
-
-	@media (prefers-color-scheme: light) or (prefers-color-scheme: dark) {
-		:root:where([data-theme="light"]) {
-			--hue-start: var(--hue-blue);
-			--hue-end: var(--hue-orange);
-		}
-
-		:root:where([data-theme="dark"]) {
-			--hue-start: var(--hue-orange);
-			--hue-end: var(--hue-indigo);
-		}
+		--hue: var(--brand-hue, 310);
 	}
 </style>
