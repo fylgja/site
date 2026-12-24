@@ -174,7 +174,8 @@ import siteConfig from "@/site.config";
 	@media (prefers-reduced-motion: no-preference) {
 		/* html already runs the scroll-hue animation from the homepage, so both are listed. */
 		:global(html:has([data-hero-toggle="party"]:checked)) {
-			animation: scroll-hue, hue-party 20s linear infinite;
+			/* Stepped, so color transitions elsewhere can finish between hue changes. */
+			animation: scroll-hue, hue-party 20s steps(90) infinite;
 		}
 
 		/* Kept apart so the minifier cannot fold the timeline into the shorthand. */
