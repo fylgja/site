@@ -1,0 +1,106 @@
+---
+title: "Quantity"
+pageTitle: "Fylgja Quantity Input"
+description: "A number input with plus and minus buttons, for picking an amount like the quantity of a product in a cart."
+category: "forms"
+tags: ["quantity", "stepper", "number", "counter", "plus minus", "spinbutton", "cart", "input", "form"]
+status: "beta"
+requires:
+  - pkg: "@fylgja/base"
+    level: recommended
+    reason: "Styles the number input, the buttons and their disabled state."
+  - pkg: "@fylgja/input-group"
+    level: recommended
+    reason: "Joins the buttons and the input into one control with a shared focus ring."
+  - pkg: "@fylgja/utilities"
+    level: recommended
+    reason: "Provides text-center and the size-x variable that keep the control compact."
+sortOrder: 9
+faq:
+  - question: Why not use the native spin buttons of the number input?
+    answer: They are tiny, hard to hit on touch screens, and look different in every
+      browser. Mobile browsers do not show them at all. The plus and minus buttons are
+      full size targets that look the same everywhere.
+  - question: Does it work without JavaScript?
+    answer: The input still takes a typed number, the arrow keys still step it, and the
+      form still submits and validates min and max. Only the plus and minus buttons do
+      nothing until the script runs.
+  - question: How do I step by more than one?
+    answer: Set a step attribute on the input, such as step 5. The buttons call the
+      native stepUp and stepDown, so they follow step, min and max like the arrow keys do.
+  - question: Can people still type a value outside min and max?
+    answer: Yes, typing is not blocked. The browser marks the value invalid and stops the
+      form from submitting, the same as any number input. The buttons never step past
+      the limits.
+---
+
+import ComponentPreview from "@/components/ComponentPreview.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import example from "./example.html?raw";
+import exampleAlpine from "./example.alpine.html?raw";
+import exampleCss from "./example.css?raw";
+import exampleJs from "./example.js?raw";
+import exampleCart from "./example-cart.html?raw";
+
+<style is:inline set:html={exampleCss} />
+<script is:inline set:html={exampleJs} />
+
+A quantity input picks a whole amount, like how many of a product go in a cart. It is a
+native `<input type="number">` between a minus and a plus button. The input keeps
+everything the browser gives a number field: typing, the arrow keys, `min`, `max`,
+`step` and form validation. A small `<qty-field>` element wires up the buttons through
+the native `stepUp()` and `stepDown()`, so they follow the same rules.
+
+## Preview
+
+<ComponentPreview center code={example} alpine={exampleAlpine} />
+
+<CodeBlock lang="css" code={exampleCss.trim()} />
+
+> [!note]- The `<qty-field>` script
+>
+> <CodeBlock lang="js" code={exampleJs.trim()} />
+
+## Usage
+
+- Wrap the buttons and the input in `<qty-field>` with the `input-group --merge`
+  classes, and load the script once per page.
+- Mark the buttons with `data-step="down"` and `data-step="up"`, and give both
+  `type="button"` so they never submit the form.
+- Set `min`, `max` and `step` on the input. The buttons follow them, and the one that
+  would step past a limit is disabled.
+- The CSS hides the native spin buttons, since the plus and minus buttons replace them.
+- A click fires `input` and `change` on the input, so a script that updates a cart
+  total sees the new value the same way as when it is typed.
+
+## Anatomy
+
+- **`<qty-field>`**: the custom element that steps the value and disables a button at
+  its limit.
+- **Minus button**: `data-step="down"`, calls `stepDown()`.
+- **Number input**: the submitted value, with `min`, `max` and `step`.
+- **Plus button**: `data-step="up"`, calls `stepUp()`.
+
+## Accessibility
+
+- The `<label for>` names the input, which screen readers announce as a spin button
+  with its value, minimum and maximum.
+- The buttons only hold an icon, so each needs an `aria-label` such as "Increase
+  quantity". Name the product when there are several on a page, like "Increase
+  quantity of Linen shirt".
+- The arrow keys step the value while the input has focus, so keyboard users do not
+  need the buttons. They stay in the tab order for people who prefer them.
+- When a button is disabled at a limit while it has focus, the script moves focus to
+  the input, so it is not lost on the page.
+
+## Examples
+
+### Cart line
+
+A product row with its own quantity. The button labels name the product, as there is
+one control per row.
+
+<ComponentPreview code={exampleCart} />
+
+Related: [Form Field](/ui/forms/form-field/), [Range](/ui/forms/range/),
+[Color Picker](/ui/forms/color-picker/).

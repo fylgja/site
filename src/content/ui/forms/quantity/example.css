@@ -1,0 +1,21 @@
+qty-field {
+	--btn-border-width: var(--form-border-width, 1px);
+	--btn-stroke: var(--form-stroke, var(--root-fg));
+	--btn-disabled-stroke: var(--btn-stroke);
+	--btn-disabled-bg: transparent;
+
+	& > input {
+		appearance: textfield;
+	}
+
+	& > input::-webkit-inner-spin-button,
+	& > input::-webkit-outer-spin-button {
+		appearance: none;
+		margin: 0;
+	}
+
+	/* Merge leaves a border before the last button only, so the control reads as one field without it. */
+	& > button:last-child {
+		border-inline-start-width: 0;
+	}
+}

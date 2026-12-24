@@ -1,0 +1,15 @@
+<div class="flex-wrap gap align" style="--align: center space-between">
+	<div>
+		<label for="qty-linen-shirt" class="block font-bold">Linen shirt</label>
+		<small>€ 49.00 each</small>
+	</div>
+	<qty-field class="input-group --merge" style="--size-x: fit-content">
+		<button type="button" data-step="down" aria-label="Decrease quantity of Linen shirt">
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+		</button>
+		<input type="number" id="qty-linen-shirt" name="items[linen-shirt]" value="2" min="0" max="20" class="text-center" style="--size-x: 4rem" />
+		<button type="button" data-step="up" aria-label="Increase quantity of Linen shirt">
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+		</button>
+	</qty-field>
+</div>

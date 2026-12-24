@@ -1,0 +1,12 @@
+<div class="field">
+	<label for="quantity">Quantity</label>
+	<div class="input-group --merge" style="--size-x: fit-content" x-data="{ qty: 1, min: 1, max: 10 }">
+		<button type="button" aria-label="Decrease quantity" :disabled="qty <= min" @click="qty = Math.max(min, qty - 1); qty === min && $refs.input.focus()">
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+		</button>
+		<input type="number" id="quantity" name="quantity" x-ref="input" x-model.number="qty" :min="min" :max="max" class="text-center" style="--size-x: 4rem" />
+		<button type="button" aria-label="Increase quantity" :disabled="qty >= max" @click="qty = Math.min(max, qty + 1); qty === max && $refs.input.focus()">
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+		</button>
+	</div>
+</div>
