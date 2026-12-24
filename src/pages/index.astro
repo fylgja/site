@@ -113,8 +113,8 @@ const stack = [
 						<li>
 							<figure>
 								<div class="preview" set:html={example} />
-								<figcaption class="flow" style="--flow: 0.25rem">
-									<a href={href}>{name}</a>
+								<figcaption class="flow" style="--flow: 0.5rem">
+									<h3 style="--h3-size: 1.25rem"><a href={href}>{name}</a></h3>
 									<p class="text-sm text-muted">{description}</p>
 								</figcaption>
 							</figure>
@@ -240,11 +240,7 @@ const stack = [
 		}
 
 		figcaption {
-			margin-block-start: var(--size-3);
-
-			a {
-				font-weight: 500;
-			}
+			margin-block-start: var(--size-5);
 		}
 	}
 
