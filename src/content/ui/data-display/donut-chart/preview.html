@@ -48,8 +48,8 @@
 				border-radius: 50%;
 				background: conic-gradient(
 					transparent var(--_from),
-					var(--slice-color) 0 var(--_to),
-					transparent 0
+					var(--slice-color) calc(var(--_from) + 0.5deg) calc(var(--_to) - 0.5deg),
+					transparent var(--_to)
 				);
 				mask: radial-gradient(closest-side, transparent var(--donut-hole), #000 calc(var(--donut-hole) + 1px));
 			}
