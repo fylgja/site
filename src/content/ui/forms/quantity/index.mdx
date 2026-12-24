@@ -72,6 +72,9 @@ the native `stepUp()` and `stepDown()`, so they follow the same rules.
 - The CSS hides the native spin buttons, since the plus and minus buttons replace them.
 - A click fires `input` and `change` on the input, so a script that updates a cart
   total sees the new value the same way as when it is typed.
+- The Alpine version needs no separate script. Its wrapper is a `<div>` with the
+  `qty-field` class, which picks up the same CSS. It also steps through the native
+  `stepUp()` and `stepDown()`, so `min`, `max` and `step` stay on the input only.
 
 ## Anatomy
 
