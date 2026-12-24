@@ -1,0 +1,36 @@
+<div class="field">
+	<label for="quantity">Quantity</label>
+	<qty-field class="input-group --merge" style="--size-x: fit-content">
+		<button type="button" data-step="down" aria-label="Decrease quantity">
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+		</button>
+		<input type="number" id="quantity" name="quantity" value="1" min="1" max="10" class="text-center" style="--size-x: 4rem" />
+		<button type="button" data-step="up" aria-label="Increase quantity">
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+		</button>
+	</qty-field>
+</div>
+
+<style>
+	:is(qty-field, .qty-field) {
+		--btn-border-width: var(--form-border-width, 1px);
+		--btn-stroke: var(--form-stroke, var(--root-fg));
+		--btn-disabled-stroke: var(--btn-stroke);
+		--btn-disabled-bg: transparent;
+
+		& > input {
+			appearance: textfield;
+		}
+
+		& > input::-webkit-inner-spin-button,
+		& > input::-webkit-outer-spin-button {
+			appearance: none;
+			margin: 0;
+		}
+
+		/* Merge leaves a border before the last button only, so the control reads as one field without it. */
+		& > button:last-child {
+			border-inline-start-width: 0;
+		}
+	}
+</style>
