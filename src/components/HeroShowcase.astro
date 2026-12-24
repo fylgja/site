@@ -91,8 +91,11 @@ import siteConfig from "@/site.config";
 		if (saved && hue && saveHue) {
 			hue.value = saved;
 			saveHue.checked = true;
+			// A remembered hue skips the party, it stays available as a manual toggle.
+			if (party) party.checked = false;
 		}
 	} catch {}
+	delete document.documentElement.dataset.hueSaved;
 	// The hue themes the whole page through the brand token, the roundness the whole hero.
 	const targets: Record<string, [HTMLElement | null, string, string]> = {
 		hue: [document.documentElement, "--brand-hue", ""],
@@ -121,7 +124,10 @@ import siteConfig from "@/site.config";
 
 	showcase?.addEventListener("change", (event) => {
 		if (!(event.target instanceof HTMLInputElement)) return;
-		if (event.target === saveHue) storeHue();
+		if (event.target === saveHue) {
+			storeHue();
+			if (saveHue.checked && party) party.checked = false;
+		}
 		if (event.target.dataset.heroToggle === "scoop") {
 			showcase.toggleAttribute("data-hero-scoop", event.target.checked);
 		}
@@ -202,7 +208,7 @@ import siteConfig from "@/site.config";
 
 	@media (prefers-reduced-motion: no-preference) {
 		/* Stepped, so color transitions elsewhere can finish between hue changes. */
-		:global(html:has([data-hero-toggle="party"]:checked)) {
+		:global(html:not([data-hue-saved]):has([data-hero-toggle="party"]:checked)) {
 			animation: hue-party 20s steps(90);
 		}
 	}
