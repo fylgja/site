@@ -92,12 +92,13 @@ const menus = [
 ];
 ---
 
-<footer style="--py: 2rem" {...attr}>
+<footer style="--py: 2rem 1rem" {...attr}>
 	<div class="container">
 		<div class="main-footer">
 			<div class="logo flow">
 				<Fragment set:html={Logo} />
 				<div class="text-sm">Your CSS Companion</div>
+				<SocialIcons socials={siteConfig.socials} />
 			</div>
 			<div class="grid-cols" style="--sm_grid-cols: 2; --lg_grid-cols: 3">
 				{
@@ -128,30 +129,27 @@ const menus = [
 				}
 			</div>
 		</div>
-		<hr />
-		<div class="sub-footer flex flex-col align gap text-muted" style="--lg_flex-dir: row;">
-			<nav aria-label="License and Contributors">
-				<span>Released under</span>{" "}
-				<a
-					target="_blank"
-					href="https://github.com/fylgja/fylgja/blob/main/LICENSE"
-					class="no-underline"
-				>
-					MIT License
-				</a>{" "}
-				<span> - © 2021-present</span>{" "}
-				<wbr />
-				<span>Fylgja CSS and</span>{" "}
-				<a
-					target="_blank"
-					href="https://github.com/fylgja/fylgja/graphs/contributors"
-					class="no-underline"
-				>
-					Contributors
-				</a>
-			</nav>
-			<SocialIcons socials={siteConfig.socials} />
-		</div>
+		<hr style="--my: 2rem 1rem" />
+		<nav class="text-sm text-muted" aria-label="License and Contributors">
+			<span>Released under</span>{" "}
+			<a
+				target="_blank"
+				href="https://github.com/fylgja/fylgja/blob/main/LICENSE"
+				class="no-underline"
+			>
+				MIT License
+			</a>{" "}
+			<span> - <span class="nowrap">© 2021-present</span></span>{" "}
+			<wbr />
+			<span>Fylgja CSS and</span>{" "}
+			<a
+				target="_blank"
+				href="https://github.com/fylgja/fylgja/graphs/contributors"
+				class="no-underline"
+			>
+				Contributors
+			</a>
+		</nav>
 	</div>
 
 	<style>
